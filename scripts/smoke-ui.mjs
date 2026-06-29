@@ -84,6 +84,7 @@ try {
       nodeCards: document.querySelectorAll(".node-card").length,
       readingArticles: document.querySelectorAll(".reading-article").length,
       outlineLinks: document.querySelectorAll(".reading-outline a").length,
+      rawWikiLinks: document.querySelector(".reading-article")?.textContent?.includes("[[") ? 1 : 0,
       sourceCodes: document.querySelectorAll(".source-list code").length,
       bodyTextLength: document.body.innerText.length,
       scrollWidth: document.documentElement.scrollWidth,
@@ -141,6 +142,9 @@ for (const result of results) {
     failures.push(
       `${result.name}: expected at least ${expect.minOutlineLinks} outline links, found ${metrics.outlineLinks}`,
     );
+  }
+  if (metrics.rawWikiLinks > 0) {
+    failures.push(`${result.name}: raw Obsidian wiki links are visible in the reading article`);
   }
   if (expect.minSourceCodes !== undefined && metrics.sourceCodes < expect.minSourceCodes) {
     failures.push(

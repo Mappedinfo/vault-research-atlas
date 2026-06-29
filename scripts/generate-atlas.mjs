@@ -365,7 +365,21 @@ function classifyNode(page, atlasConfig) {
     return assertPlacement(rulePlacement, atlasConfig, page.wikiKey);
   }
 
-  if (page.type === "concept" || page.type === "synthesis") {
+  if (page.type === "workflow") {
+    return {
+      layer: "methods_concepts_workflows",
+      group: "workflows",
+    };
+  }
+
+  if (page.type === "output") {
+    return {
+      layer: "outputs",
+      group: "outputs",
+    };
+  }
+
+  if (page.type === "concept" || page.type === "synthesis" || page.type === "overview") {
     return {
       layer: "llm_wiki",
       group: inferGroup(haystack) || "uncategorized",
@@ -653,6 +667,15 @@ function inferTypeFromPath(filePath) {
   }
   if (filePath.startsWith("synthesis/")) {
     return "synthesis";
+  }
+  if (filePath.startsWith("overviews/")) {
+    return "overview";
+  }
+  if (filePath.startsWith("workflows/")) {
+    return "workflow";
+  }
+  if (filePath.startsWith("outputs/")) {
+    return "output";
   }
   return "llm_wiki_page";
 }

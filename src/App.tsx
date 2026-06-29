@@ -381,7 +381,7 @@ function NodeDetail({
         </aside>
 
         <section className="reading-article" aria-label="Reading page">
-          <MarkdownReading markdown={articleMarkdown} />
+          <MarkdownReading markdown={articleMarkdown} atlas={atlas} />
         </section>
 
         <aside className="source-panel evidence-panel" aria-label="Evidence boundary">
@@ -603,7 +603,8 @@ function GroupButton({
   );
 }
 
-function MarkdownReading({ markdown }: { markdown: string }) {
+function MarkdownReading({ markdown, atlas }: { markdown: string; atlas: AtlasData }) {
+  const renderedMarkdown = useMemo(() => expandObsidianLinks(markdown, atlas), [atlas, markdown]);
   const components = useMemo<Components>(() => {
     const counts = new Map<string, number>();
 
@@ -642,12 +643,12 @@ function MarkdownReading({ markdown }: { markdown: string }) {
         );
       },
     };
-  }, [markdown]);
+  }, [renderedMarkdown]);
 
   return (
     <div className="markdown-reading">
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
-        {markdown || "_No AI-authored reading content yet._"}
+        {renderedMarkdown || "_No AI-authored reading content yet._"}
       </ReactMarkdown>
     </div>
   );
@@ -674,6 +675,26 @@ function stripLeadingTitle(markdown: string, title: string) {
     nextLines.shift();
   }
   return nextLines.join("\n");
+}
+
+function expandObsidianLinks(markdown: string, atlas: AtlasData) {
+  const nodeByWikiKey = new Map(atlas.nodes.map((node) => [node.wikiKey, node]));
+  return markdown.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_match, rawTarget: string, rawLabel?: string) => {
+    const target = normalizeWikiTarget(rawTarget);
+    const label = rawLabel || rawTarget.split("/").pop()?.replace(/\.md$/, "") || rawTarget;
+    const node = nodeByWikiKey.get(target);
+    if (!node || node.kind !== "wiki_page") {
+      return label;
+    }
+    return `[${label}](${node.renderPath})`;
+  });
+}
+
+function normalizeWikiTarget(value: string) {
+  return value
+    .replace(/^_llm_wiki\//, "")
+    .replace(/\.md$/, "")
+    .replace(/^\/+/, "");
 }
 
 function stripLeadingTitleHeading(headings: AtlasHeading[], title: string) {

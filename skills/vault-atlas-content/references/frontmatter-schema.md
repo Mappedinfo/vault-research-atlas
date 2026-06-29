@@ -23,7 +23,7 @@ tags:
 
 ## Required Fields
 
-`type`: one of `source_digest`, `concept`, `synthesis`, `overview`, or a locally documented extension.
+`type`: one of `source_digest`, `concept`, `synthesis`, `overview`, `workflow`, `output`, or a locally documented extension.
 
 `status`: use a compact state such as `draft`, `active`, `review`, `stable`, `deprecated`, or `needs_sources`.
 

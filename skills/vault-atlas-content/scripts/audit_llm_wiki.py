@@ -13,7 +13,11 @@ from typing import Any
 
 
 SKIP_SOURCE_TYPES = {"llm_wiki_index", "llm_wiki_log", "index", "log"}
-DEFAULT_PAGE_TYPES = {"source_digest", "concept", "synthesis", "overview"}
+DEFAULT_PAGE_TYPES = {"source_digest", "concept", "synthesis", "overview", "workflow", "output"}
+LOG_HEADING_RE = re.compile(
+    r"^## \[\d{4}-\d{2}-\d{2}\] "
+    r"(ingest|query|lint|maintenance|schema|output|init) \| .+"
+)
 
 
 def main() -> int:
@@ -25,9 +29,15 @@ def main() -> int:
 
     allowed_layers, allowed_groups = read_layer_config(args.layers_config)
     findings: list[str] = []
+    warnings: list[str] = []
     type_counts: Counter[str] = Counter()
     status_counts: Counter[str] = Counter()
     markdown_files = sorted(wiki_root.rglob("*.md"))
+    markdown_rel_paths = {file_path.relative_to(wiki_root).as_posix() for file_path in markdown_files}
+
+    for required_file in ("index.md", "log.md"):
+        if required_file not in markdown_rel_paths:
+            findings.append(f"{required_file}: missing required LLM Wiki operations file")
 
     for file_path in markdown_files:
         rel_path = file_path.relative_to(wiki_root).as_posix()
@@ -60,6 +70,9 @@ def main() -> int:
             if len(first_paragraph) > 240:
                 findings.append(f"{rel_path}: missing atlas_summary and first paragraph is long")
 
+        if rel_path == "log.md":
+            check_log_headings(body, findings, warnings, strict=args.strict_log_headings)
+
     print(
         json.dumps(
             {
@@ -68,6 +81,7 @@ def main() -> int:
                 "markdownFiles": len(markdown_files),
                 "pageTypes": dict(sorted(type_counts.items())),
                 "statuses": dict(sorted(status_counts.items())),
+                "warnings": warnings,
                 "findings": findings,
             },
             indent=2,
@@ -84,6 +98,11 @@ def parse_args() -> argparse.Namespace:
         "--layers-config",
         type=Path,
         help="Optional config/atlas.layers.json file used to validate atlas_layer and atlas_group",
+    )
+    parser.add_argument(
+        "--strict-log-headings",
+        action="store_true",
+        help="Fail when log entries do not use '## [YYYY-MM-DD] operation | title' headings",
     )
     return parser.parse_args()
 
@@ -170,7 +189,33 @@ def infer_type(rel_path: str) -> str:
         return "synthesis"
     if rel_path.startswith("overviews/"):
         return "overview"
+    if rel_path.startswith("workflows/"):
+        return "workflow"
+    if rel_path.startswith("outputs/"):
+        return "output"
     return "llm_wiki_page"
+
+
+def check_log_headings(
+    body: str,
+    findings: list[str],
+    warnings: list[str],
+    *,
+    strict: bool,
+) -> None:
+    headings = [line.strip() for line in body.splitlines() if line.startswith("## ")]
+    if not headings:
+        warnings.append("log.md: no dated operation headings found")
+        return
+
+    for heading in headings:
+        if LOG_HEADING_RE.match(heading):
+            continue
+        message = f"log.md: nonstandard log heading '{heading}'"
+        if strict:
+            findings.append(message)
+        else:
+            warnings.append(message)
 
 
 def first_readable_paragraph(markdown: str) -> str:

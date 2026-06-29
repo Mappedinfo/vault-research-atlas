@@ -46,9 +46,24 @@ your-vault/
 
 浏览器端不做 AI 生成。人类可读内容应该已经作为 `source_digest`、`concept`、`synthesis` 或 `overview` 页面写入 LLM Wiki。
 
+## Demo Knowledge Base
+
+仓库自带一个“自解释”的 demo vault。主题是：AI collaboration and self-enriching knowledge across reading, writing, and coding。
+
+这个 demo 展示一个公开来源和 raw seed notes 如何变成：
+
+- `overview`：主题入口页；
+- `source_digest`：有 source boundary 的方法论摘要；
+- `concept`：可复用概念解释；
+- `workflow`：ingest、query、lint 等可重复操作流程；
+- `synthesis`：跨页面判断；
+- `output`：可公开分享的输出页。
+
+demo 包含对公开 [LLM Wiki methodology gist](https://gist.github.com/wsqstar/aa7ca087a386f7709234d938165b98c3) 的 digest。它链接并概括该方法，不把原文全文复制进仓库。
+
 ## 快速开始
 
-仓库自带一个小型 demo vault：
+本地运行 demo：
 
 ```bash
 npm install
@@ -166,7 +181,25 @@ config/atlas.layers.json
 
 - `?L=1`：完整分层 atlas。
 - `?L=2&group=core_topics`：某个分组的聚焦视图。
-- `?L=3&node=concepts-example-concept`：reading page，包含完整整理后的 Markdown、目录、证据元数据、source paths 和 Obsidian URI。
+- `?L=3&node=overviews-ai-collaboration-knowledge-base`：reading page，包含完整整理后的 Markdown、目录、证据元数据、source paths 和 Obsidian URI。
+
+## Public Deployment
+
+推荐公开仓库：
+
+```text
+mappedinfo/vault-research-atlas
+```
+
+预期 GitHub Pages URL：
+
+```text
+https://mappedinfo.github.io/vault-research-atlas/?L=1
+```
+
+本仓库包含 `.github/workflows/deploy.yml` 用于 GitHub Pages。GitHub Actions 构建时，`vite.config.ts` 会从 `GITHUB_REPOSITORY` 自动设置 project-page base path，所以 assets 会在 `/vault-research-atlas/` 下正确解析。本地开发仍使用 `/`。
+
+push 到 GitHub 后，如果仓库 Settings 里的 Pages 还没有选择 GitHub Actions，需要手动切换一次。
 
 ## AI Content Skill
 

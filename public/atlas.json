@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-06-29T15:31:50.608Z",
+  "generatedAt": "2026-06-29T16:07:16.497Z",
   "meta": {
     "title": "Vault Research Atlas",
     "architecture": [
@@ -11,7 +11,7 @@
     "vaultName": "Demo Knowledge Vault",
     "vaultRoot": "./examples/demo-vault",
     "wikiRoot": "_llm_wiki",
-    "pageNodeCount": 6,
+    "pageNodeCount": 12,
     "rawSourceClusterCount": 5,
     "uncategorizedCount": 0
   },
@@ -109,20 +109,21 @@
         "raw-source",
         "draft_outputs"
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "updated": "",
-      "summary": "1 source path feeding 1 wiki page.",
-      "obsidianPath": "Outputs/working-map-brief.md",
-      "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=Outputs%2Fworking-map-brief.md",
+      "summary": "2 source paths feeding 2 wiki pages.",
+      "obsidianPath": "Outputs/public-demo-brief.md",
+      "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=Outputs%2Fpublic-demo-brief.md",
       "renderPath": "?L=2&group=source_provenance",
       "sourcePaths": [
+        "Outputs/public-demo-brief.md",
         "Outputs/working-map-brief.md"
       ],
       "wikiPath": "",
       "wikiKey": "raw-draft_outputs",
       "aliases": [],
-      "markdownPreview": "- Outputs/working-map-brief.md",
-      "contentMarkdown": "# Draft Outputs\n\n1 source path feeding 1 wiki page.\n\n## Source Paths\n\n- Outputs/working-map-brief.md",
+      "markdownPreview": "- Outputs/public-demo-brief.md\n- Outputs/working-map-brief.md",
+      "contentMarkdown": "# Draft Outputs\n\n2 source paths feeding 2 wiki pages.\n\n## Source Paths\n\n- Outputs/public-demo-brief.md\n- Outputs/working-map-brief.md",
       "headings": [
         {
           "id": "source-paths",
@@ -131,6 +132,7 @@
         }
       ],
       "relatedNodeIds": [
+        "outputs-public-demo-brief",
         "synthesis-working-knowledge-map"
       ]
     },
@@ -146,20 +148,21 @@
         "raw-source",
         "external_web_sources"
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "updated": "",
-      "summary": "1 source path feeding 1 wiki page.",
+      "summary": "2 source paths feeding 2 wiki pages.",
       "obsidianPath": "",
       "obsidianUri": "",
       "renderPath": "?L=2&group=source_provenance",
       "sourcePaths": [
-        "https://example.com/source-method"
+        "https://example.com/source-method",
+        "https://gist.github.com/wsqstar/aa7ca087a386f7709234d938165b98c3"
       ],
       "wikiPath": "",
       "wikiKey": "raw-external_web_sources",
       "aliases": [],
-      "markdownPreview": "- https://example.com/source-method",
-      "contentMarkdown": "# External Web Sources\n\n1 source path feeding 1 wiki page.\n\n## Source Paths\n\n- https://example.com/source-method",
+      "markdownPreview": "- https://example.com/source-method\n- https://gist.github.com/wsqstar/aa7ca087a386f7709234d938165b98c3",
+      "contentMarkdown": "# External Web Sources\n\n2 source paths feeding 2 wiki pages.\n\n## Source Paths\n\n- https://example.com/source-method\n- https://gist.github.com/wsqstar/aa7ca087a386f7709234d938165b98c3",
       "headings": [
         {
           "id": "source-paths",
@@ -168,7 +171,8 @@
         }
       ],
       "relatedNodeIds": [
-        "sources-capture-inbox-digest"
+        "sources-capture-inbox-digest",
+        "sources-llm-wiki-method-digest"
       ]
     },
     {
@@ -183,21 +187,26 @@
         "raw-source",
         "llm-wiki"
       ],
-      "sourceCount": 2,
+      "sourceCount": 7,
       "updated": "",
-      "summary": "2 source paths feeding 2 wiki pages.",
+      "summary": "7 source paths feeding 7 wiki pages.",
       "obsidianPath": "_llm_wiki/concepts/knowledge-spine.md",
       "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=_llm_wiki%2Fconcepts%2Fknowledge-spine.md",
       "renderPath": "?L=2&group=source_provenance",
       "sourcePaths": [
         "_llm_wiki/concepts/knowledge-spine.md",
-        "_llm_wiki/sources/capture-inbox-digest.md"
+        "_llm_wiki/concepts/persistent-wiki-vs-rag.md",
+        "_llm_wiki/overviews/ai-collaboration-knowledge-base.md",
+        "_llm_wiki/sources/capture-inbox-digest.md",
+        "_llm_wiki/sources/llm-wiki-method-digest.md",
+        "_llm_wiki/synthesis/self-enriching-ai-collaboration.md",
+        "_llm_wiki/workflows/ingest-query-lint.md"
       ],
       "wikiPath": "",
       "wikiKey": "raw-llm-wiki",
       "aliases": [],
-      "markdownPreview": "- _llm_wiki/concepts/knowledge-spine.md\n- _llm_wiki/sources/capture-inbox-digest.md",
-      "contentMarkdown": "# LLM Wiki\n\n2 source paths feeding 2 wiki pages.\n\n## Source Paths\n\n- _llm_wiki/concepts/knowledge-spine.md\n- _llm_wiki/sources/capture-inbox-digest.md",
+      "markdownPreview": "- _llm_wiki/concepts/knowledge-spine.md\n- _llm_wiki/concepts/persistent-wiki-vs-rag.md\n- _llm_wiki/overviews/ai-collaboration-knowledge-base.md\n- _llm_wiki/sources/capture-inbox-digest.md\n- _llm_wiki/sources/llm-wiki-method-digest.md\n- _llm_wiki/synthesis/self-enriching-ai-collaboration.md\n- _llm_wiki/workflows/ingest-query-lint.md",
+      "contentMarkdown": "# LLM Wiki\n\n7 source paths feeding 7 wiki pages.\n\n## Source Paths\n\n- _llm_wiki/concepts/knowledge-spine.md\n- _llm_wiki/concepts/persistent-wiki-vs-rag.md\n- _llm_wiki/overviews/ai-collaboration-knowledge-base.md\n- _llm_wiki/sources/capture-inbox-digest.md\n- _llm_wiki/sources/llm-wiki-method-digest.md\n- _llm_wiki/synthesis/self-enriching-ai-collaboration.md\n- _llm_wiki/workflows/ingest-query-lint.md",
       "headings": [
         {
           "id": "source-paths",
@@ -207,7 +216,12 @@
       ],
       "relatedNodeIds": [
         "concepts-knowledge-spine",
-        "synthesis-working-knowledge-map"
+        "concepts-persistent-wiki-vs-rag",
+        "outputs-public-demo-brief",
+        "overviews-ai-collaboration-knowledge-base",
+        "synthesis-self-enriching-ai-collaboration",
+        "synthesis-working-knowledge-map",
+        "workflows-ingest-query-lint"
       ]
     },
     {
@@ -222,20 +236,21 @@
         "raw-source",
         "raw_notes"
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "updated": "",
-      "summary": "1 source path feeding 4 wiki pages.",
-      "obsidianPath": "Raw Notes/capture-inbox.md",
-      "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=Raw+Notes%2Fcapture-inbox.md",
+      "summary": "2 source paths feeding 7 wiki pages.",
+      "obsidianPath": "Raw Notes/ai-collaboration-seed.md",
+      "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=Raw+Notes%2Fai-collaboration-seed.md",
       "renderPath": "?L=2&group=source_provenance",
       "sourcePaths": [
+        "Raw Notes/ai-collaboration-seed.md",
         "Raw Notes/capture-inbox.md"
       ],
       "wikiPath": "",
       "wikiKey": "raw-raw_notes",
       "aliases": [],
-      "markdownPreview": "- Raw Notes/capture-inbox.md",
-      "contentMarkdown": "# Raw Notes\n\n1 source path feeding 4 wiki pages.\n\n## Source Paths\n\n- Raw Notes/capture-inbox.md",
+      "markdownPreview": "- Raw Notes/ai-collaboration-seed.md\n- Raw Notes/capture-inbox.md",
+      "contentMarkdown": "# Raw Notes\n\n2 source paths feeding 7 wiki pages.\n\n## Source Paths\n\n- Raw Notes/ai-collaboration-seed.md\n- Raw Notes/capture-inbox.md",
       "headings": [
         {
           "id": "source-paths",
@@ -246,8 +261,11 @@
       "relatedNodeIds": [
         "concepts-knowledge-spine",
         "concepts-linking-discipline",
+        "concepts-persistent-wiki-vs-rag",
         "index",
-        "sources-capture-inbox-digest"
+        "overviews-ai-collaboration-knowledge-base",
+        "sources-capture-inbox-digest",
+        "synthesis-self-enriching-ai-collaboration"
       ]
     },
     {
@@ -286,6 +304,69 @@
       "relatedNodeIds": [
         "concepts-linking-discipline",
         "sources-capture-inbox-digest"
+      ]
+    },
+    {
+      "id": "sources-llm-wiki-method-digest",
+      "kind": "wiki_page",
+      "title": "LLM Wiki Method Digest",
+      "type": "source_digest",
+      "status": "active",
+      "layer": "llm_wiki",
+      "group": "source_provenance",
+      "atlasOrder": 0,
+      "tags": [
+        "llm-wiki",
+        "source-digest",
+        "methodology"
+      ],
+      "sourceCount": 1,
+      "updated": "2026-06-29",
+      "summary": "A source digest of the public LLM Wiki method: build a persistent AI-maintained wiki instead of relying only on query-time retrieval.",
+      "obsidianPath": "_llm_wiki/sources/llm-wiki-method-digest.md",
+      "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=_llm_wiki%2Fsources%2Fllm-wiki-method-digest.md",
+      "renderPath": "?L=3&node=sources-llm-wiki-method-digest",
+      "sourcePaths": [
+        "https://gist.github.com/wsqstar/aa7ca087a386f7709234d938165b98c3"
+      ],
+      "wikiPath": "sources/llm-wiki-method-digest.md",
+      "wikiKey": "sources/llm-wiki-method-digest",
+      "aliases": [
+        "LLM Wiki Method Digest"
+      ],
+      "markdownPreview": "## What This Source Says\n\nThe LLM Wiki method argues for a maintained Markdown wiki that sits between raw sources and later answers. Instead of asking an AI system to retrieve fragments from raw documents for every question, the AI incrementally writes, updates, links, and audits durable wiki pages.\n\n## Usable Claims\n\n- Raw sources should remain stable and source-like.\n- The wiki is the compounding layer where summaries, concepts, comparisons, and synthesis live.\n- A schema or maintainer protocol is necessary because it tells the AI how to update the wiki consistently.\n- Useful answers from a query can become new wiki pages instead of disappearing into chat history.\n- `index.md` and `log.md` solve different problems: navigation and chronology.\n\n## Evidence Level\n\nThis is a methodology source, not empirical evidence. Its value is architectural: it defines a reusable operating pattern for AI-maintained knowledge bases.\n\n## Gaps And Caveats\n\nThe source is intentionally abstract. It does not prescribe one directory structure, schema, search engine, or output format. A usable implementation still needs local conventions, audits, and examples.\n\n## How It Should Feed The Wiki\n\nUse this digest as the source basis for pages about persistent wiki maintenance, ingest/query/lint operations, and the human-AI division of labor.",
+      "contentMarkdown": "# LLM Wiki Method Digest\n\n## What This Source Says\n\nThe LLM Wiki method argues for a maintained Markdown wiki that sits between raw sources and later answers. Instead of asking an AI system to retrieve fragments from raw documents for every question, the AI incrementally writes, updates, links, and audits durable wiki pages.\n\n## Usable Claims\n\n- Raw sources should remain stable and source-like.\n- The wiki is the compounding layer where summaries, concepts, comparisons, and synthesis live.\n- A schema or maintainer protocol is necessary because it tells the AI how to update the wiki consistently.\n- Useful answers from a query can become new wiki pages instead of disappearing into chat history.\n- `index.md` and `log.md` solve different problems: navigation and chronology.\n\n## Evidence Level\n\nThis is a methodology source, not empirical evidence. Its value is architectural: it defines a reusable operating pattern for AI-maintained knowledge bases.\n\n## Gaps And Caveats\n\nThe source is intentionally abstract. It does not prescribe one directory structure, schema, search engine, or output format. A usable implementation still needs local conventions, audits, and examples.\n\n## How It Should Feed The Wiki\n\nUse this digest as the source basis for pages about persistent wiki maintenance, ingest/query/lint operations, and the human-AI division of labor.\n",
+      "headings": [
+        {
+          "id": "llm-wiki-method-digest",
+          "depth": 1,
+          "text": "LLM Wiki Method Digest"
+        },
+        {
+          "id": "what-this-source-says",
+          "depth": 2,
+          "text": "What This Source Says"
+        },
+        {
+          "id": "usable-claims",
+          "depth": 2,
+          "text": "Usable Claims"
+        },
+        {
+          "id": "evidence-level",
+          "depth": 2,
+          "text": "Evidence Level"
+        },
+        {
+          "id": "gaps-and-caveats",
+          "depth": 2,
+          "text": "Gaps And Caveats"
+        },
+        {
+          "id": "how-it-should-feed-the-wiki",
+          "depth": 2,
+          "text": "How It Should Feed The Wiki"
+        }
       ]
     },
     {
@@ -345,7 +426,7 @@
     {
       "id": "index",
       "kind": "wiki_page",
-      "title": "Demo LLM Wiki Index",
+      "title": "Public Demo LLM Wiki Index",
       "type": "llm_wiki_index",
       "status": "active",
       "layer": "llm_wiki",
@@ -355,32 +436,43 @@
         "llm-wiki",
         "index"
       ],
-      "sourceCount": 1,
+      "sourceCount": 2,
       "updated": "2026-06-29",
-      "summary": "Entry point for the demo LLM Wiki layer.",
+      "summary": "Entry point for the public self-demo LLM Wiki layer.",
       "obsidianPath": "_llm_wiki/index.md",
       "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=_llm_wiki%2Findex.md",
       "renderPath": "?L=3&node=index",
       "sourcePaths": [
-        "Raw Notes/capture-inbox.md"
+        "Raw Notes/capture-inbox.md",
+        "Raw Notes/ai-collaboration-seed.md"
       ],
       "wikiPath": "index.md",
       "wikiKey": "index",
       "aliases": [
         "Demo LLM Wiki Index"
       ],
-      "markdownPreview": "This page is the entry point for a small demo vault. It shows the expected shape of an LLM Wiki without assuming any specific research domain.\n\n## Active Pages\n\n| Page | Type | Role |\n|---|---|---|\n| [[_llm_wiki/sources/capture-inbox-digest|Capture Inbox Digest]] | source_digest | Turns raw notes into traceable wiki input. |\n| [[_llm_wiki/concepts/knowledge-spine|Knowledge Spine]] | concept | Defines the stable topic layer. |\n| [[_llm_wiki/concepts/linking-discipline|Linking Discipline]] | concept | Explains how links stay useful without becoming a dense graph. |\n| [[_llm_wiki/synthesis/working-knowledge-map|Working Knowledge Map]] | synthesis | Connects raw notes, wiki pages, and outputs. |\n\n## Maintenance Notes\n\n- Keep source paths traceable.\n- Use atlas frontmatter for explicit placement.\n- Promote output-ready material into an output folder or publishing workflow.",
-      "contentMarkdown": "# Demo LLM Wiki Index\n\nThis page is the entry point for a small demo vault. It shows the expected shape of an LLM Wiki without assuming any specific research domain.\n\n## Active Pages\n\n| Page | Type | Role |\n|---|---|---|\n| [[_llm_wiki/sources/capture-inbox-digest|Capture Inbox Digest]] | source_digest | Turns raw notes into traceable wiki input. |\n| [[_llm_wiki/concepts/knowledge-spine|Knowledge Spine]] | concept | Defines the stable topic layer. |\n| [[_llm_wiki/concepts/linking-discipline|Linking Discipline]] | concept | Explains how links stay useful without becoming a dense graph. |\n| [[_llm_wiki/synthesis/working-knowledge-map|Working Knowledge Map]] | synthesis | Connects raw notes, wiki pages, and outputs. |\n\n## Maintenance Notes\n\n- Keep source paths traceable.\n- Use atlas frontmatter for explicit placement.\n- Promote output-ready material into an output folder or publishing workflow.\n",
+      "markdownPreview": "This page is the entry point for a small public demo vault. The demo uses Vault Research Atlas to explain its own method: AI collaboration and self-enriching knowledge across reading, writing, and coding.\n\n## Entry Route\n\n| Page | Type | Role |\n|---|---|---|\n| [[_llm_wiki/overviews/ai-collaboration-knowledge-base|AI Collaboration Knowledge Base]] | overview | Public entry page for the demo topic. |\n| [[_llm_wiki/sources/llm-wiki-method-digest|LLM Wiki Method Digest]] | source_digest | Digest of the public LLM Wiki methodology source. |\n| [[_llm_wiki/concepts/persistent-wiki-vs-rag|Persistent Wiki vs RAG]] | concept | Explains the core distinction behind the method. |\n| [[_llm_wiki/workflows/ingest-query-lint|Ingest, Query, Lint]] | workflow | Repeatable maintenance loop for the wiki. |\n| [[_llm_wiki/synthesis/self-enriching-ai-collaboration|Self-enriching AI Collaboration]] | synthesis | Connects reading, writing, and coding into one operating model. |\n| [[_llm_wiki/outputs/public-demo-brief|Public Demo Brief]] | output | Shareable explanation of what the public site demonstrates. |\n\n## Supporting Pages\n\n| Page | Type | Role |\n|---|---|---|\n| [[_llm_wiki/sources/capture-inbox-digest|Capture Inbox Digest]] | source_digest | Turns raw notes into traceable wiki input. |\n| [[_llm_wiki/concepts/knowledge-spine|Knowledge Spine]] | concept | Defines the stable topic layer. |\n| [[_llm_wiki/concepts/linking-discipline|Linking Discipline]] | concept | Explains how links stay useful without becoming a dense graph. |\n| [[_llm_wiki/synthesis/working-knowledge-map|Working Knowledge Map]] | synthesis | Connects raw notes, wiki pages, and outputs. |\n\n## Method Notes\n\n- Raw sources stay stable and source-like.\n- The LLM Wiki is the authored layer where AI writes digests, concepts, workflows, synthesis, and outputs.\n- The atlas renders and validates the maintained wiki; it does not generate claims in the browser.\n- Durable answers should be filed back into the wiki when they are useful beyond one chat session.\n\n## Maintenance Notes\n\n- Keep source paths traceable.\n- Use atlas frontmatter for explicit placement.\n- Promote output-ready material into an output folder or publishing w…",
+      "contentMarkdown": "# Public Demo LLM Wiki Index\n\nThis page is the entry point for a small public demo vault. The demo uses Vault Research Atlas to explain its own method: AI collaboration and self-enriching knowledge across reading, writing, and coding.\n\n## Entry Route\n\n| Page | Type | Role |\n|---|---|---|\n| [[_llm_wiki/overviews/ai-collaboration-knowledge-base|AI Collaboration Knowledge Base]] | overview | Public entry page for the demo topic. |\n| [[_llm_wiki/sources/llm-wiki-method-digest|LLM Wiki Method Digest]] | source_digest | Digest of the public LLM Wiki methodology source. |\n| [[_llm_wiki/concepts/persistent-wiki-vs-rag|Persistent Wiki vs RAG]] | concept | Explains the core distinction behind the method. |\n| [[_llm_wiki/workflows/ingest-query-lint|Ingest, Query, Lint]] | workflow | Repeatable maintenance loop for the wiki. |\n| [[_llm_wiki/synthesis/self-enriching-ai-collaboration|Self-enriching AI Collaboration]] | synthesis | Connects reading, writing, and coding into one operating model. |\n| [[_llm_wiki/outputs/public-demo-brief|Public Demo Brief]] | output | Shareable explanation of what the public site demonstrates. |\n\n## Supporting Pages\n\n| Page | Type | Role |\n|---|---|---|\n| [[_llm_wiki/sources/capture-inbox-digest|Capture Inbox Digest]] | source_digest | Turns raw notes into traceable wiki input. |\n| [[_llm_wiki/concepts/knowledge-spine|Knowledge Spine]] | concept | Defines the stable topic layer. |\n| [[_llm_wiki/concepts/linking-discipline|Linking Discipline]] | concept | Explains how links stay useful without becoming a dense graph. |\n| [[_llm_wiki/synthesis/working-knowledge-map|Working Knowledge Map]] | synthesis | Connects raw notes, wiki pages, and outputs. |\n\n## Method Notes\n\n- Raw sources stay stable and source-like.\n- The LLM Wiki is the authored layer where AI writes digests, concepts, workflows, synthesis, and outputs.\n- The atlas renders and validates the maintained wiki; it does not generate claims in the browser.\n- Durable answers should be filed back into the wiki when they are useful beyond one chat session.\n\n## Maintenance Notes\n\n- Keep source paths traceable.\n- Use atlas frontmatter for explicit placement.\n- Promote output-ready material into an output folder or publishing workflow.\n- Append dated operation entries to [[_llm_wiki/log|log.md]] when the wiki changes.\n",
       "headings": [
         {
-          "id": "demo-llm-wiki-index",
+          "id": "public-demo-llm-wiki-index",
           "depth": 1,
-          "text": "Demo LLM Wiki Index"
+          "text": "Public Demo LLM Wiki Index"
         },
         {
-          "id": "active-pages",
+          "id": "entry-route",
           "depth": 2,
-          "text": "Active Pages"
+          "text": "Entry Route"
+        },
+        {
+          "id": "supporting-pages",
+          "depth": 2,
+          "text": "Supporting Pages"
+        },
+        {
+          "id": "method-notes",
+          "depth": 2,
+          "text": "Method Notes"
         },
         {
           "id": "maintenance-notes",
@@ -412,8 +504,8 @@
       "wikiPath": "log.md",
       "wikiKey": "log",
       "aliases": [],
-      "markdownPreview": "Append short maintenance entries here when the wiki layer changes.\n\n## 2026-06-29 | Initialize Demo Wiki\n\n- Added a source digest, two concept pages, and one synthesis page.\n- Added atlas placement fields to each page.\n- Kept raw notes separate from the wiki layer.",
-      "contentMarkdown": "# Demo LLM Wiki Log\n\nAppend short maintenance entries here when the wiki layer changes.\n\n## 2026-06-29 | Initialize Demo Wiki\n\n- Added a source digest, two concept pages, and one synthesis page.\n- Added atlas placement fields to each page.\n- Kept raw notes separate from the wiki layer.\n",
+      "markdownPreview": "Append short maintenance entries here when the wiki layer changes.\n\n## [2026-06-29] init | Initialize Demo Wiki\n\n- Added a source digest, two concept pages, and one synthesis page.\n- Added atlas placement fields to each page.\n- Kept raw notes separate from the wiki layer.\n\n## [2026-06-29] ingest | Add LLM Wiki Method Source\n\n- Added a public methodology digest for the LLM Wiki pattern.\n- Added a concept page explaining persistent wiki maintenance compared with query-time retrieval.\n- Preserved the public gist URL as the source path rather than copying the source document into the vault.\n\n## [2026-06-29] schema | Promote Ingest Query Lint Workflow\n\n- Added a workflow page for `ingest`, `query`, and `lint` operations.\n- Updated the index so a future AI maintainer can read it before broad queries.\n- Kept the demo small enough to inspect manually.\n\n## [2026-06-29] output | Build Public Self-demo Route\n\n- Added an overview, synthesis, and output page for AI collaboration across reading, writing, and coding.\n- Connected the public demo pages to source paths and atlas placement fields.",
+      "contentMarkdown": "# Demo LLM Wiki Log\n\nAppend short maintenance entries here when the wiki layer changes.\n\n## [2026-06-29] init | Initialize Demo Wiki\n\n- Added a source digest, two concept pages, and one synthesis page.\n- Added atlas placement fields to each page.\n- Kept raw notes separate from the wiki layer.\n\n## [2026-06-29] ingest | Add LLM Wiki Method Source\n\n- Added a public methodology digest for the LLM Wiki pattern.\n- Added a concept page explaining persistent wiki maintenance compared with query-time retrieval.\n- Preserved the public gist URL as the source path rather than copying the source document into the vault.\n\n## [2026-06-29] schema | Promote Ingest Query Lint Workflow\n\n- Added a workflow page for `ingest`, `query`, and `lint` operations.\n- Updated the index so a future AI maintainer can read it before broad queries.\n- Kept the demo small enough to inspect manually.\n\n## [2026-06-29] output | Build Public Self-demo Route\n\n- Added an overview, synthesis, and output page for AI collaboration across reading, writing, and coding.\n- Connected the public demo pages to source paths and atlas placement fields.\n",
       "headings": [
         {
           "id": "demo-llm-wiki-log",
@@ -421,9 +513,94 @@
           "text": "Demo LLM Wiki Log"
         },
         {
-          "id": "2026-06-29-initialize-demo-wiki",
+          "id": "2026-06-29-init-initialize-demo-wiki",
           "depth": 2,
-          "text": "2026-06-29 | Initialize Demo Wiki"
+          "text": "[2026-06-29] init | Initialize Demo Wiki"
+        },
+        {
+          "id": "2026-06-29-ingest-add-llm-wiki-method-source",
+          "depth": 2,
+          "text": "[2026-06-29] ingest | Add LLM Wiki Method Source"
+        },
+        {
+          "id": "2026-06-29-schema-promote-ingest-query-lint-workflow",
+          "depth": 2,
+          "text": "[2026-06-29] schema | Promote Ingest Query Lint Workflow"
+        },
+        {
+          "id": "2026-06-29-output-build-public-self-demo-route",
+          "depth": 2,
+          "text": "[2026-06-29] output | Build Public Self-demo Route"
+        }
+      ]
+    },
+    {
+      "id": "overviews-ai-collaboration-knowledge-base",
+      "kind": "wiki_page",
+      "title": "AI Collaboration Knowledge Base",
+      "type": "overview",
+      "status": "active",
+      "layer": "knowledge_spine",
+      "group": "core_topics",
+      "atlasOrder": 0,
+      "tags": [
+        "llm-wiki",
+        "overview",
+        "core"
+      ],
+      "sourceCount": 3,
+      "updated": "2026-06-29",
+      "summary": "A public entry page for using AI to maintain a persistent knowledge base across reading, writing, and coding.",
+      "obsidianPath": "_llm_wiki/overviews/ai-collaboration-knowledge-base.md",
+      "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=_llm_wiki%2Foverviews%2Fai-collaboration-knowledge-base.md",
+      "renderPath": "?L=3&node=overviews-ai-collaboration-knowledge-base",
+      "sourcePaths": [
+        "Raw Notes/ai-collaboration-seed.md",
+        "_llm_wiki/sources/llm-wiki-method-digest.md",
+        "_llm_wiki/workflows/ingest-query-lint.md"
+      ],
+      "wikiPath": "overviews/ai-collaboration-knowledge-base.md",
+      "wikiKey": "overviews/ai-collaboration-knowledge-base",
+      "aliases": [
+        "AI collaboration knowledge base"
+      ],
+      "markdownPreview": "## Why This Area Exists\n\nAI collaboration becomes useful when conversations leave durable artifacts. A good knowledge base does not ask the model to rediscover the same context every time. It turns reading, writing, and coding work into a maintained wiki that can be rendered, audited, and reused.\n\n## Core Questions\n\n- What should remain raw source material?\n- What deserves an AI-authored digest, concept, synthesis, or workflow page?\n- Which answers are useful enough to file back into the wiki?\n- How do source paths and logs keep the system honest?\n\n## Reading Route\n\nStart with [[_llm_wiki/sources/llm-wiki-method-digest|LLM Wiki Method Digest]] for the method. Then read [[_llm_wiki/concepts/persistent-wiki-vs-rag|Persistent Wiki vs RAG]] to understand the main distinction. Use [[_llm_wiki/workflows/ingest-query-lint|Ingest, Query, Lint]] as the operating loop.\n\n## Key Concepts\n\n| Concept | Why it matters |\n|---|---|\n| Persistent wiki | Knowledge compounds instead of being re-derived per query. |\n| Evidence boundary | Claims stay tied to source paths and status. |\n| Human-AI division of labor | Humans curate and judge; AI maintains and links. |\n\n## Current State\n\nThis demo vault is small on purpose. It shows the structure of a public atlas without requiring a private vault or a large source corpus.\n\n## Open Work\n\nThe next version can add richer search, source-path expansion, and more examples of converting reading notes into outputs.",
+      "contentMarkdown": "# AI Collaboration Knowledge Base\n\n## Why This Area Exists\n\nAI collaboration becomes useful when conversations leave durable artifacts. A good knowledge base does not ask the model to rediscover the same context every time. It turns reading, writing, and coding work into a maintained wiki that can be rendered, audited, and reused.\n\n## Core Questions\n\n- What should remain raw source material?\n- What deserves an AI-authored digest, concept, synthesis, or workflow page?\n- Which answers are useful enough to file back into the wiki?\n- How do source paths and logs keep the system honest?\n\n## Reading Route\n\nStart with [[_llm_wiki/sources/llm-wiki-method-digest|LLM Wiki Method Digest]] for the method. Then read [[_llm_wiki/concepts/persistent-wiki-vs-rag|Persistent Wiki vs RAG]] to understand the main distinction. Use [[_llm_wiki/workflows/ingest-query-lint|Ingest, Query, Lint]] as the operating loop.\n\n## Key Concepts\n\n| Concept | Why it matters |\n|---|---|\n| Persistent wiki | Knowledge compounds instead of being re-derived per query. |\n| Evidence boundary | Claims stay tied to source paths and status. |\n| Human-AI division of labor | Humans curate and judge; AI maintains and links. |\n\n## Current State\n\nThis demo vault is small on purpose. It shows the structure of a public atlas without requiring a private vault or a large source corpus.\n\n## Open Work\n\nThe next version can add richer search, source-path expansion, and more examples of converting reading notes into outputs.\n",
+      "headings": [
+        {
+          "id": "ai-collaboration-knowledge-base",
+          "depth": 1,
+          "text": "AI Collaboration Knowledge Base"
+        },
+        {
+          "id": "why-this-area-exists",
+          "depth": 2,
+          "text": "Why This Area Exists"
+        },
+        {
+          "id": "core-questions",
+          "depth": 2,
+          "text": "Core Questions"
+        },
+        {
+          "id": "reading-route",
+          "depth": 2,
+          "text": "Reading Route"
+        },
+        {
+          "id": "key-concepts",
+          "depth": 2,
+          "text": "Key Concepts"
+        },
+        {
+          "id": "current-state",
+          "depth": 2,
+          "text": "Current State"
+        },
+        {
+          "id": "open-work",
+          "depth": 2,
+          "text": "Open Work"
         }
       ]
     },
@@ -482,6 +659,141 @@
       ]
     },
     {
+      "id": "synthesis-self-enriching-ai-collaboration",
+      "kind": "wiki_page",
+      "title": "Self-enriching AI Collaboration",
+      "type": "synthesis",
+      "status": "active",
+      "layer": "knowledge_spine",
+      "group": "core_topics",
+      "atlasOrder": 2,
+      "tags": [
+        "llm-wiki",
+        "synthesis",
+        "core"
+      ],
+      "sourceCount": 4,
+      "updated": "2026-06-29",
+      "summary": "AI collaboration becomes self-enriching when reading, writing, and coding all feed a maintained wiki instead of isolated chat sessions.",
+      "obsidianPath": "_llm_wiki/synthesis/self-enriching-ai-collaboration.md",
+      "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=_llm_wiki%2Fsynthesis%2Fself-enriching-ai-collaboration.md",
+      "renderPath": "?L=3&node=synthesis-self-enriching-ai-collaboration",
+      "sourcePaths": [
+        "Raw Notes/ai-collaboration-seed.md",
+        "_llm_wiki/sources/llm-wiki-method-digest.md",
+        "_llm_wiki/concepts/persistent-wiki-vs-rag.md",
+        "_llm_wiki/workflows/ingest-query-lint.md"
+      ],
+      "wikiPath": "synthesis/self-enriching-ai-collaboration.md",
+      "wikiKey": "synthesis/self-enriching-ai-collaboration",
+      "aliases": [
+        "Self-enriching AI collaboration"
+      ],
+      "markdownPreview": "## One-sentence Synthesis\n\nAI collaboration compounds when every useful reading, writing, or coding interaction can update a persistent wiki with source paths and a maintenance log.\n\n## Comparison\n\n| Domain | Raw Input | Wiki Transformation | Durable Output |\n|---|---|---|---|\n| Reading | Highlights, clippings, notes | Source digests and concepts | Reading routes and synthesis pages |\n| Writing | Claims, outlines, drafts | Comparisons and argument maps | Reports, essays, slide outlines |\n| Coding | Decisions, errors, tests | Workflows and failure-mode notes | Reusable implementation guides |\n\n## Route Or Argument\n\nThe human should not be asked to maintain every cross-reference manually. The AI should not be allowed to invent structure without evidence. The middle path is a schema-bound LLM Wiki: humans curate sources and direction, AI maintains the wiki, and deterministic tools render and audit it.\n\n## Judgment\n\nThe atlas is valuable only after the wiki layer exists. A graph over raw files is usually noisy. A layered atlas over curated wiki pages gives a reader a map, then lets them open full Reading pages when they need judgment and evidence.\n\n## Uncertainty\n\nThe method still depends on local habits. Some users will prefer batch ingestion; others need human review source by source. The schema should capture the local workflow rather than pretending one process fits every vault.\n\n## Next Reading Or Action\n\nUse [[_llm_wiki/workflows/ingest-query-lint|Ingest, Query, Lint]] as the first operating loop. Then adapt the frontmatter schema and atlas groups to the actual knowledge domain.",
+      "contentMarkdown": "# Self-enriching AI Collaboration\n\n## One-sentence Synthesis\n\nAI collaboration compounds when every useful reading, writing, or coding interaction can update a persistent wiki with source paths and a maintenance log.\n\n## Comparison\n\n| Domain | Raw Input | Wiki Transformation | Durable Output |\n|---|---|---|---|\n| Reading | Highlights, clippings, notes | Source digests and concepts | Reading routes and synthesis pages |\n| Writing | Claims, outlines, drafts | Comparisons and argument maps | Reports, essays, slide outlines |\n| Coding | Decisions, errors, tests | Workflows and failure-mode notes | Reusable implementation guides |\n\n## Route Or Argument\n\nThe human should not be asked to maintain every cross-reference manually. The AI should not be allowed to invent structure without evidence. The middle path is a schema-bound LLM Wiki: humans curate sources and direction, AI maintains the wiki, and deterministic tools render and audit it.\n\n## Judgment\n\nThe atlas is valuable only after the wiki layer exists. A graph over raw files is usually noisy. A layered atlas over curated wiki pages gives a reader a map, then lets them open full Reading pages when they need judgment and evidence.\n\n## Uncertainty\n\nThe method still depends on local habits. Some users will prefer batch ingestion; others need human review source by source. The schema should capture the local workflow rather than pretending one process fits every vault.\n\n## Next Reading Or Action\n\nUse [[_llm_wiki/workflows/ingest-query-lint|Ingest, Query, Lint]] as the first operating loop. Then adapt the frontmatter schema and atlas groups to the actual knowledge domain.\n",
+      "headings": [
+        {
+          "id": "self-enriching-ai-collaboration",
+          "depth": 1,
+          "text": "Self-enriching AI Collaboration"
+        },
+        {
+          "id": "one-sentence-synthesis",
+          "depth": 2,
+          "text": "One-sentence Synthesis"
+        },
+        {
+          "id": "comparison",
+          "depth": 2,
+          "text": "Comparison"
+        },
+        {
+          "id": "route-or-argument",
+          "depth": 2,
+          "text": "Route Or Argument"
+        },
+        {
+          "id": "judgment",
+          "depth": 2,
+          "text": "Judgment"
+        },
+        {
+          "id": "uncertainty",
+          "depth": 2,
+          "text": "Uncertainty"
+        },
+        {
+          "id": "next-reading-or-action",
+          "depth": 2,
+          "text": "Next Reading Or Action"
+        }
+      ]
+    },
+    {
+      "id": "concepts-persistent-wiki-vs-rag",
+      "kind": "wiki_page",
+      "title": "Persistent Wiki vs RAG",
+      "type": "concept",
+      "status": "active",
+      "layer": "methods_concepts_workflows",
+      "group": "concepts",
+      "atlasOrder": 0,
+      "tags": [
+        "llm-wiki",
+        "concept",
+        "methodology"
+      ],
+      "sourceCount": 2,
+      "updated": "2026-06-29",
+      "summary": "A persistent LLM Wiki compiles knowledge into maintained pages, while query-time RAG reconstructs answers from retrieved fragments.",
+      "obsidianPath": "_llm_wiki/concepts/persistent-wiki-vs-rag.md",
+      "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=_llm_wiki%2Fconcepts%2Fpersistent-wiki-vs-rag.md",
+      "renderPath": "?L=3&node=concepts-persistent-wiki-vs-rag",
+      "sourcePaths": [
+        "_llm_wiki/sources/llm-wiki-method-digest.md",
+        "Raw Notes/ai-collaboration-seed.md"
+      ],
+      "wikiPath": "concepts/persistent-wiki-vs-rag.md",
+      "wikiKey": "concepts/persistent-wiki-vs-rag",
+      "aliases": [
+        "Persistent Wiki vs RAG"
+      ],
+      "markdownPreview": "## Working Definition\n\nA persistent LLM Wiki is a maintained set of Markdown pages that accumulates source digests, concepts, synthesis, workflows, and outputs over time.\n\nQuery-time RAG retrieves relevant chunks from raw files when a question is asked. It can answer well, but it often reconstructs context from scratch.\n\n## Boundaries\n\nThis distinction is not anti-search. Search is still useful. The difference is where synthesis lives. In a persistent wiki, synthesis becomes a durable artifact that can be updated, linked, inspected, and rendered.\n\n## Common Traps\n\n- Treating a folder of clipped articles as a wiki.\n- Generating one-off summaries without updating related concept or synthesis pages.\n- Letting chat answers disappear when they should become wiki material.\n- Drawing every link as a graph instead of curating stable layers and groups.\n\n## Related Ideas\n\n| Idea | Relationship |\n|---|---|\n| Source digest | First transformation from raw source to wiki layer. |\n| Knowledge spine | Stable topics that organize a growing wiki. |\n| Atlas | Deterministic rendering and navigation over curated wiki metadata. |\n\n## Source Basis\n\nThe method digest provides the persistent wiki argument. The seed note applies it to reading, writing, and coding workflows.",
+      "contentMarkdown": "# Persistent Wiki vs RAG\n\n## Working Definition\n\nA persistent LLM Wiki is a maintained set of Markdown pages that accumulates source digests, concepts, synthesis, workflows, and outputs over time.\n\nQuery-time RAG retrieves relevant chunks from raw files when a question is asked. It can answer well, but it often reconstructs context from scratch.\n\n## Boundaries\n\nThis distinction is not anti-search. Search is still useful. The difference is where synthesis lives. In a persistent wiki, synthesis becomes a durable artifact that can be updated, linked, inspected, and rendered.\n\n## Common Traps\n\n- Treating a folder of clipped articles as a wiki.\n- Generating one-off summaries without updating related concept or synthesis pages.\n- Letting chat answers disappear when they should become wiki material.\n- Drawing every link as a graph instead of curating stable layers and groups.\n\n## Related Ideas\n\n| Idea | Relationship |\n|---|---|\n| Source digest | First transformation from raw source to wiki layer. |\n| Knowledge spine | Stable topics that organize a growing wiki. |\n| Atlas | Deterministic rendering and navigation over curated wiki metadata. |\n\n## Source Basis\n\nThe method digest provides the persistent wiki argument. The seed note applies it to reading, writing, and coding workflows.\n",
+      "headings": [
+        {
+          "id": "persistent-wiki-vs-rag",
+          "depth": 1,
+          "text": "Persistent Wiki vs RAG"
+        },
+        {
+          "id": "working-definition",
+          "depth": 2,
+          "text": "Working Definition"
+        },
+        {
+          "id": "boundaries",
+          "depth": 2,
+          "text": "Boundaries"
+        },
+        {
+          "id": "common-traps",
+          "depth": 2,
+          "text": "Common Traps"
+        },
+        {
+          "id": "related-ideas",
+          "depth": 2,
+          "text": "Related Ideas"
+        },
+        {
+          "id": "source-basis",
+          "depth": 2,
+          "text": "Source Basis"
+        }
+      ]
+    },
+    {
       "id": "concepts-linking-discipline",
       "kind": "wiki_page",
       "title": "Linking Discipline",
@@ -532,6 +844,140 @@
           "id": "operating-rule",
           "depth": 2,
           "text": "Operating Rule"
+        }
+      ]
+    },
+    {
+      "id": "workflows-ingest-query-lint",
+      "kind": "wiki_page",
+      "title": "Ingest, Query, Lint",
+      "type": "workflow",
+      "status": "active",
+      "layer": "methods_concepts_workflows",
+      "group": "workflows",
+      "atlasOrder": 0,
+      "tags": [
+        "llm-wiki",
+        "workflow",
+        "maintenance"
+      ],
+      "sourceCount": 2,
+      "updated": "2026-06-29",
+      "summary": "The repeatable operating loop for maintaining an LLM Wiki: ingest sources, query the wiki, and lint the accumulated pages.",
+      "obsidianPath": "_llm_wiki/workflows/ingest-query-lint.md",
+      "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=_llm_wiki%2Fworkflows%2Fingest-query-lint.md",
+      "renderPath": "?L=3&node=workflows-ingest-query-lint",
+      "sourcePaths": [
+        "_llm_wiki/sources/llm-wiki-method-digest.md",
+        "_llm_wiki/concepts/persistent-wiki-vs-rag.md"
+      ],
+      "wikiPath": "workflows/ingest-query-lint.md",
+      "wikiKey": "workflows/ingest-query-lint",
+      "aliases": [
+        "Ingest Query Lint"
+      ],
+      "markdownPreview": "## Purpose\n\nThis workflow keeps an LLM Wiki compounding. Each operation either brings new evidence in, answers a question from the maintained wiki, or repairs the structure.\n\n## Inputs\n\n- Raw notes, clippings, references, transcripts, or output drafts.\n- Existing wiki pages and `index.md`.\n- The current maintainer protocol or skill.\n\n## Steps\n\n| Operation | What AI Does | Durable Output |\n|---|---|---|\n| Ingest | Reads a new source, extracts claims, updates affected pages. | Source digest, updated concepts, log entry. |\n| Query | Reads the index and relevant pages, answers with source boundaries. | Answer, comparison, synthesis, or output page. |\n| Lint | Finds stale claims, contradictions, missing links, missing source paths. | Fixes, review notes, maintenance log entry. |\n\n## Checks\n\n- Every non-operational page should have `source_paths`.\n- Every durable answer should have a page type and atlas placement.\n- `index.md` should remain useful as the first file to read.\n- `log.md` should record what changed and why.\n\n## Failure Modes\n\n- Batch ingestion becomes shallow and misses contradictions.\n- The wiki grows as a directory instead of becoming a synthesis layer.\n- Output pages lose evidence boundaries.\n- The atlas becomes a graph of everything instead of a readable map.\n\n## When To Update This Workflow\n\nUpdate this page when the maintainer protocol changes, when a new page type is added, or when a repeated failure mode appears during wiki maintenance.",
+      "contentMarkdown": "# Ingest, Query, Lint\n\n## Purpose\n\nThis workflow keeps an LLM Wiki compounding. Each operation either brings new evidence in, answers a question from the maintained wiki, or repairs the structure.\n\n## Inputs\n\n- Raw notes, clippings, references, transcripts, or output drafts.\n- Existing wiki pages and `index.md`.\n- The current maintainer protocol or skill.\n\n## Steps\n\n| Operation | What AI Does | Durable Output |\n|---|---|---|\n| Ingest | Reads a new source, extracts claims, updates affected pages. | Source digest, updated concepts, log entry. |\n| Query | Reads the index and relevant pages, answers with source boundaries. | Answer, comparison, synthesis, or output page. |\n| Lint | Finds stale claims, contradictions, missing links, missing source paths. | Fixes, review notes, maintenance log entry. |\n\n## Checks\n\n- Every non-operational page should have `source_paths`.\n- Every durable answer should have a page type and atlas placement.\n- `index.md` should remain useful as the first file to read.\n- `log.md` should record what changed and why.\n\n## Failure Modes\n\n- Batch ingestion becomes shallow and misses contradictions.\n- The wiki grows as a directory instead of becoming a synthesis layer.\n- Output pages lose evidence boundaries.\n- The atlas becomes a graph of everything instead of a readable map.\n\n## When To Update This Workflow\n\nUpdate this page when the maintainer protocol changes, when a new page type is added, or when a repeated failure mode appears during wiki maintenance.\n",
+      "headings": [
+        {
+          "id": "ingest-query-lint",
+          "depth": 1,
+          "text": "Ingest, Query, Lint"
+        },
+        {
+          "id": "purpose",
+          "depth": 2,
+          "text": "Purpose"
+        },
+        {
+          "id": "inputs",
+          "depth": 2,
+          "text": "Inputs"
+        },
+        {
+          "id": "steps",
+          "depth": 2,
+          "text": "Steps"
+        },
+        {
+          "id": "checks",
+          "depth": 2,
+          "text": "Checks"
+        },
+        {
+          "id": "failure-modes",
+          "depth": 2,
+          "text": "Failure Modes"
+        },
+        {
+          "id": "when-to-update-this-workflow",
+          "depth": 2,
+          "text": "When To Update This Workflow"
+        }
+      ]
+    },
+    {
+      "id": "outputs-public-demo-brief",
+      "kind": "wiki_page",
+      "title": "Public Demo Brief",
+      "type": "output",
+      "status": "active",
+      "layer": "outputs",
+      "group": "outputs",
+      "atlasOrder": 0,
+      "tags": [
+        "llm-wiki",
+        "output",
+        "public-demo"
+      ],
+      "sourceCount": 3,
+      "updated": "2026-06-29",
+      "summary": "A shareable brief explaining what the public Vault Research Atlas demo is meant to show.",
+      "obsidianPath": "_llm_wiki/outputs/public-demo-brief.md",
+      "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=_llm_wiki%2Foutputs%2Fpublic-demo-brief.md",
+      "renderPath": "?L=3&node=outputs-public-demo-brief",
+      "sourcePaths": [
+        "Outputs/public-demo-brief.md",
+        "_llm_wiki/overviews/ai-collaboration-knowledge-base.md",
+        "_llm_wiki/synthesis/self-enriching-ai-collaboration.md"
+      ],
+      "wikiPath": "outputs/public-demo-brief.md",
+      "wikiKey": "outputs/public-demo-brief",
+      "aliases": [
+        "Public Demo Brief"
+      ],
+      "markdownPreview": "## Audience\n\nThis page is for someone opening the public site for the first time and asking what the project does.\n\n## Main Claim\n\nVault Research Atlas is a static interface for a maintained LLM Wiki. The public demo shows how raw notes and public references can become source digests, concepts, workflows, synthesis pages, and outputs.\n\n## Source Basis\n\nThe demo uses one raw seed note, one public methodology source, and AI-authored wiki pages that preserve `source_paths`.\n\n## Reusable Shape\n\n## Next Version\n\nThe next public version can add search, source path expansion, and a small guide for creating a new vault from this demo.",
+      "contentMarkdown": "# Public Demo Brief\n\n## Audience\n\nThis page is for someone opening the public site for the first time and asking what the project does.\n\n## Main Claim\n\nVault Research Atlas is a static interface for a maintained LLM Wiki. The public demo shows how raw notes and public references can become source digests, concepts, workflows, synthesis pages, and outputs.\n\n## Source Basis\n\nThe demo uses one raw seed note, one public methodology source, and AI-authored wiki pages that preserve `source_paths`.\n\n## Reusable Shape\n\n```text\nraw sources\n-> source digest / concept / workflow / synthesis\n-> layered atlas\n-> human-readable reading page\n-> output\n```\n\n## Next Version\n\nThe next public version can add search, source path expansion, and a small guide for creating a new vault from this demo.\n",
+      "headings": [
+        {
+          "id": "public-demo-brief",
+          "depth": 1,
+          "text": "Public Demo Brief"
+        },
+        {
+          "id": "audience",
+          "depth": 2,
+          "text": "Audience"
+        },
+        {
+          "id": "main-claim",
+          "depth": 2,
+          "text": "Main Claim"
+        },
+        {
+          "id": "source-basis",
+          "depth": 2,
+          "text": "Source Basis"
+        },
+        {
+          "id": "reusable-shape",
+          "depth": 2,
+          "text": "Reusable Shape"
+        },
+        {
+          "id": "next-version",
+          "depth": 2,
+          "text": "Next Version"
         }
       ]
     },

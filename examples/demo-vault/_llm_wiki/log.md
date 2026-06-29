@@ -16,8 +16,25 @@ tags:
 
 Append short maintenance entries here when the wiki layer changes.
 
-## 2026-06-29 | Initialize Demo Wiki
+## [2026-06-29] init | Initialize Demo Wiki
 
 - Added a source digest, two concept pages, and one synthesis page.
 - Added atlas placement fields to each page.
 - Kept raw notes separate from the wiki layer.
+
+## [2026-06-29] ingest | Add LLM Wiki Method Source
+
+- Added a public methodology digest for the LLM Wiki pattern.
+- Added a concept page explaining persistent wiki maintenance compared with query-time retrieval.
+- Preserved the public gist URL as the source path rather than copying the source document into the vault.
+
+## [2026-06-29] schema | Promote Ingest Query Lint Workflow
+
+- Added a workflow page for `ingest`, `query`, and `lint` operations.
+- Updated the index so a future AI maintainer can read it before broad queries.
+- Kept the demo small enough to inspect manually.
+
+## [2026-06-29] output | Build Public Self-demo Route
+
+- Added an overview, synthesis, and output page for AI collaboration across reading, writing, and coding.
+- Connected the public demo pages to source paths and atlas placement fields.

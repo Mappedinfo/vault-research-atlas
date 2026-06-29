@@ -98,6 +98,52 @@ Recommended sections:
 
 Good overview pages are entry points. They should help a reader decide which concepts, digests, and synthesis pages to open next.
 
+## Workflow Pattern
+
+Use for `type: workflow`.
+
+Recommended sections:
+
+```markdown
+# Workflow name
+
+## Purpose
+
+## Inputs
+
+## Steps
+
+## Checks
+
+## Failure Modes
+
+## When To Update This Workflow
+```
+
+Good workflow pages make future AI sessions repeatable. They should say what to read, what to write, what to validate, and when to stop.
+
+## Output Pattern
+
+Use for `type: output`.
+
+Recommended sections:
+
+```markdown
+# Output title
+
+## Audience
+
+## Main Claim
+
+## Source Basis
+
+## Reusable Shape
+
+## Next Version
+```
+
+Good output pages are ready to share or adapt. They should still preserve source paths so the evidence can be audited.
+
 ## Writing Quality Rules
 
 - Start with the point, then explain.

@@ -46,9 +46,24 @@ The UI has two layers:
 
 There is no browser-side AI generation. The human-readable content should already exist in the LLM Wiki as authored `source_digest`, `concept`, `synthesis`, or `overview` pages.
 
+## Demo Knowledge Base
+
+The repository ships with a self-explaining demo vault. Its theme is AI collaboration and self-enriching knowledge across reading, writing, and coding.
+
+The demo shows how a public source and raw seed notes become:
+
+- `overview`: entry pages for the topic;
+- `source_digest`: source-grounded method notes;
+- `concept`: reusable explanations;
+- `workflow`: repeatable operating loops such as ingest, query, and lint;
+- `synthesis`: cross-page judgment;
+- `output`: shareable public-facing pages.
+
+The demo includes a digest of the public [LLM Wiki methodology gist](https://gist.github.com/wsqstar/aa7ca087a386f7709234d938165b98c3). It links to the source and summarizes the method; it does not copy the source document into the repository.
+
 ## Quick Start
 
-The repository ships with a small demo vault:
+Run the demo locally:
 
 ```bash
 npm install
@@ -166,7 +181,25 @@ Use this file when you want atlas placement without editing source vault pages.
 
 - `?L=1`: full layered atlas.
 - `?L=2&group=core_topics`: group-focused view.
-- `?L=3&node=concepts-example-concept`: reading page with full curated Markdown, outline, evidence metadata, source paths, and an Obsidian URI.
+- `?L=3&node=overviews-ai-collaboration-knowledge-base`: reading page with full curated Markdown, outline, evidence metadata, source paths, and an Obsidian URI.
+
+## Public Deployment
+
+Recommended public repo:
+
+```text
+mappedinfo/vault-research-atlas
+```
+
+Expected GitHub Pages URL:
+
+```text
+https://mappedinfo.github.io/vault-research-atlas/?L=1
+```
+
+This repo includes `.github/workflows/deploy.yml` for GitHub Pages. On GitHub Actions builds, `vite.config.ts` automatically sets the project-page base path from `GITHUB_REPOSITORY`, so assets resolve under `/vault-research-atlas/`. Local development keeps `/` as the base path.
+
+After pushing to GitHub, configure Pages to use GitHub Actions if it is not already selected in repository settings.
 
 ## AI Content Skill
 
