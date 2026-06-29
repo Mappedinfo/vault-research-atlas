@@ -1,0 +1,157 @@
+{
+  "layers": [
+    {
+      "id": "raw_sources",
+      "title": "Raw Sources",
+      "shortTitle": "Raw",
+      "description": "Original notes, clippings, references, files, and external links that feed the wiki layer.",
+      "accent": "#A86F22"
+    },
+    {
+      "id": "llm_wiki",
+      "title": "LLM Wiki",
+      "shortTitle": "Wiki",
+      "description": "Source digests, concepts, synthesis notes, and maintenance pages created from raw sources.",
+      "accent": "#4D6F57"
+    },
+    {
+      "id": "knowledge_spine",
+      "title": "Knowledge Spine",
+      "shortTitle": "Spine",
+      "description": "Stable themes, core questions, and organizing maps that hold the vault together.",
+      "accent": "#216E78"
+    },
+    {
+      "id": "methods_concepts_workflows",
+      "title": "Methods / Concepts / Workflows",
+      "shortTitle": "Methods",
+      "description": "Reusable terms, methods, operating routines, and workflow notes.",
+      "accent": "#8D514D"
+    },
+    {
+      "id": "outputs",
+      "title": "Outputs",
+      "shortTitle": "Outputs",
+      "description": "Published, shared, presented, or otherwise audience-facing artifacts.",
+      "accent": "#5F5A8A"
+    }
+  ],
+  "groups": [
+    {
+      "id": "source_provenance",
+      "title": "Source Provenance",
+      "description": "Derived source clusters collected from wiki source_paths.",
+      "accent": "#A86F22"
+    },
+    {
+      "id": "wiki_operations",
+      "title": "Wiki Operations",
+      "description": "Index, log, maintenance, linting, and source-accounting pages.",
+      "accent": "#59616A"
+    },
+    {
+      "id": "core_topics",
+      "title": "Core Topics",
+      "description": "The main topics or questions a vault is organized around.",
+      "accent": "#216E78"
+    },
+    {
+      "id": "concepts",
+      "title": "Concepts",
+      "description": "Definitions, vocabulary, mental models, and reusable explanations.",
+      "accent": "#6C644B"
+    },
+    {
+      "id": "workflows",
+      "title": "Workflows",
+      "description": "Repeatable methods, pipelines, templates, and operating routines.",
+      "accent": "#9A6A32"
+    },
+    {
+      "id": "outputs",
+      "title": "Outputs",
+      "description": "Reports, posts, slides, manuscripts, dashboards, and other end products.",
+      "accent": "#6C5A86"
+    },
+    {
+      "id": "uncategorized",
+      "title": "Uncategorized",
+      "description": "Pages that need explicit atlas placement.",
+      "accent": "#76706A"
+    }
+  ],
+  "overrides": {
+    "index": {
+      "layer": "llm_wiki",
+      "group": "wiki_operations"
+    },
+    "log": {
+      "layer": "llm_wiki",
+      "group": "wiki_operations"
+    }
+  },
+  "rules": [
+    {
+      "matchTags": ["core", "topic", "map", "spine"],
+      "layer": "knowledge_spine",
+      "group": "core_topics"
+    },
+    {
+      "matchTags": ["concept", "term", "definition"],
+      "layer": "methods_concepts_workflows",
+      "group": "concepts"
+    },
+    {
+      "matchTags": ["workflow", "method", "process", "template"],
+      "layer": "methods_concepts_workflows",
+      "group": "workflows"
+    },
+    {
+      "matchTags": ["output", "report", "presentation", "publish"],
+      "layer": "outputs",
+      "group": "outputs"
+    },
+    {
+      "matchText": ["index", "log", "maintenance", "lint", "source accounting"],
+      "layer": "llm_wiki",
+      "group": "wiki_operations"
+    },
+    {
+      "matchText": ["overview", "map", "core question", "organizing theme"],
+      "layer": "knowledge_spine",
+      "group": "core_topics"
+    },
+    {
+      "matchText": ["definition", "concept", "mental model", "vocabulary"],
+      "layer": "methods_concepts_workflows",
+      "group": "concepts"
+    },
+    {
+      "matchText": ["workflow", "process", "pipeline", "method", "routine", "template"],
+      "layer": "methods_concepts_workflows",
+      "group": "workflows"
+    },
+    {
+      "matchText": ["output", "report", "presentation", "slides", "article", "published"],
+      "layer": "outputs",
+      "group": "outputs"
+    }
+  ],
+  "rawSourceRules": [
+    {
+      "id": "raw_notes",
+      "title": "Raw Notes",
+      "matchPrefix": ["Raw Notes/", "raw/"]
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "matchPrefix": ["References/", "Sources/"]
+    },
+    {
+      "id": "draft_outputs",
+      "title": "Draft Outputs",
+      "matchPrefix": ["Outputs/", "Drafts/"]
+    }
+  ]
+}

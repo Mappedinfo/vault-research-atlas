@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-06-29T15:08:14.223Z",
+  "meta": {
+    "title": "Vault Research Atlas",
+    "architecture": [
+      "raw",
+      "wiki",
+      "atlas"
+    ],
+    "vaultName": "Demo Knowledge Vault",
+    "vaultRoot": "./examples/demo-vault",
+    "wikiRoot": "_llm_wiki",
+    "pageNodeCount": 6,
+    "rawSourceClusterCount": 5,
+    "uncategorizedCount": 0
+  },
+  "layers": [
+    {
+      "id": "raw_sources",
+      "title": "Raw Sources",
+      "shortTitle": "Raw",
+      "description": "Original notes, clippings, references, files, and external links that feed the wiki layer.",
+      "accent": "#A86F22"
+    },
+    {
+      "id": "llm_wiki",
+      "title": "LLM Wiki",
+      "shortTitle": "Wiki",
+      "description": "Source digests, concepts, synthesis notes, and maintenance pages created from raw sources.",
+      "accent": "#4D6F57"
+    },
+    {
+      "id": "knowledge_spine",
+      "title": "Knowledge Spine",
+      "shortTitle": "Spine",
+      "description": "Stable themes, core questions, and organizing maps that hold the vault together.",
+      "accent": "#216E78"
+    },
+    {
+      "id": "methods_concepts_workflows",
+      "title": "Methods / Concepts / Workflows",
+      "shortTitle": "Methods",
+      "description": "Reusable terms, methods, operating routines, and workflow notes.",
+      "accent": "#8D514D"
+    },
+    {
+      "id": "outputs",
+      "title": "Outputs",
+      "shortTitle": "Outputs",
+      "description": "Published, shared, presented, or otherwise audience-facing artifacts.",
+      "accent": "#5F5A8A"
+    }
+  ],
+  "groups": [
+    {
+      "id": "source_provenance",
+      "title": "Source Provenance",
+      "description": "Derived source clusters collected from wiki source_paths.",
+      "accent": "#A86F22"
+    },
+    {
+      "id": "wiki_operations",
+      "title": "Wiki Operations",
+      "description": "Index, log, maintenance, linting, and source-accounting pages.",
+      "accent": "#59616A"
+    },
+    {
+      "id": "core_topics",
+      "title": "Core Topics",
+      "description": "The main topics or questions a vault is organized around.",
+      "accent": "#216E78"
+    },
+    {
+      "id": "concepts",
+      "title": "Concepts",
+      "description": "Definitions, vocabulary, mental models, and reusable explanations.",
+      "accent": "#6C644B"
+    },
+    {
+      "id": "workflows",
+      "title": "Workflows",
+      "description": "Repeatable methods, pipelines, templates, and operating routines.",
+      "accent": "#9A6A32"
+    },
+    {
+      "id": "outputs",
+      "title": "Outputs",
+      "description": "Reports, posts, slides, manuscripts, dashboards, and other end products.",
+      "accent": "#6C5A86"
+    },
+    {
+      "id": "uncategorized",
+      "title": "Uncategorized",
+      "description": "Pages that need explicit atlas placement.",
+      "accent": "#76706A"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "raw-draft_outputs",
+      "kind": "raw_cluster",
+      "title": "Draft Outputs",
+      "type": "raw_source_cluster",
+      "status": "derived",
+      "layer": "raw_sources",
+      "group": "source_provenance",
+      "tags": [
+        "raw-source",
+        "draft_outputs"
+      ],
+      "sourceCount": 1,
+      "updated": "",
+      "summary": "1 source path feeding 1 wiki page.",
+      "obsidianPath": "Outputs/working-map-brief.md",
+      "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=Outputs%2Fworking-map-brief.md",
+      "renderPath": "?L=2&group=source_provenance",
+      "sourcePaths": [
+        "Outputs/working-map-brief.md"
+      ],
+      "wikiPath": "",
+      "wikiKey": "raw-draft_outputs",
+      "aliases": [],
+      "markdownPreview": "- Outputs/working-map-brief.md",
+      "relatedNodeIds": [
+        "synthesis-working-knowledge-map"
+      ]
+    },
+    {
+      "id": "raw-external_web_sources",
+      "kind": "raw_cluster",
+      "title": "External Web Sources",
+      "type": "raw_source_cluster",
+      "status": "derived",
+      "layer": "raw_sources",
+      "group": "source_provenance",
+      "tags": [
+        "raw-source",
+        "external_web_sources"
+      ],
+      "sourceCount": 1,
+      "updated": "",
+      "summary": "1 source path feeding 1 wiki page.",
+      "obsidianPath": "",
+      "obsidianUri": "",
+      "renderPath": "?L=2&group=source_provenance",
+      "sourcePaths": [
+        "https://example.com/source-method"
+      ],
+      "wikiPath": "",
+      "wikiKey": "raw-external_web_sources",
+      "aliases": [],
+      "markdownPreview": "- https://example.com/source-method",
+      "relatedNodeIds": [
+        "sources-capture-inbox-digest"
+      ]
+    },
+    {
+      "id": "raw-llm-wiki",
+      "kind": "raw_cluster",
+      "title": "Llm Wiki",
+      "type": "raw_source_cluster",
+      "status": "derived",
+      "layer": "raw_sources",
+      "group": "source_provenance",
+      "tags": [
+        "raw-source",
+        "llm-wiki"
+      ],
+      "sourceCount": 2,
+      "updated": "",
+      "summary": "2 source paths feeding 2 wiki pages.",
+      "obsidianPath": "_llm_wiki/concepts/knowledge-spine.md",
+      "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=_llm_wiki%2Fconcepts%2Fknowledge-spine.md",
+      "renderPath": "?L=2&group=source_provenance",
+      "sourcePaths": [
+        "_llm_wiki/concepts/knowledge-spine.md",
+        "_llm_wiki/sources/capture-inbox-digest.md"
+      ],
+      "wikiPath": "",
+      "wikiKey": "raw-llm-wiki",
+      "aliases": [],
+      "markdownPreview": "- _llm_wiki/concepts/knowledge-spine.md\n- _llm_wiki/sources/capture-inbox-digest.md",
+      "relatedNodeIds": [
+        "concepts-knowledge-spine",
+        "synthesis-working-knowledge-map"
+      ]
+    },
+    {
+      "id": "raw-raw_notes",
+      "kind": "raw_cluster",
+      "title": "Raw Notes",
+      "type": "raw_source_cluster",
+      "status": "derived",
+      "layer": "raw_sources",
+      "group": "source_provenance",
+      "tags": [
+        "raw-source",
+        "raw_notes"
+      ],
+      "sourceCount": 1,
+      "updated": "",
+      "summary": "1 source path feeding 4 wiki pages.",
+      "obsidianPath": "Raw Notes/capture-inbox.md",
+      "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=Raw+Notes%2Fcapture-inbox.md",
+      "renderPath": "?L=2&group=source_provenance",
+      "sourcePaths": [
+        "Raw Notes/capture-inbox.md"
+      ],
+      "wikiPath": "",
+      "wikiKey": "raw-raw_notes",
+      "aliases": [],
+      "markdownPreview": "- Raw Notes/capture-inbox.md",
+      "relatedNodeIds": [
+        "concepts-knowledge-spine",
+        "concepts-linking-discipline",
+        "index",
+        "sources-capture-inbox-digest"
+      ]
+    },
+    {
+      "id": "raw-references",
+      "kind": "raw_cluster",
+      "title": "References",
+      "type": "raw_source_cluster",
+      "status": "derived",
+      "layer": "raw_sources",
+      "group": "source_provenance",
+      "tags": [
+        "raw-source",
+        "references"
+      ],
+      "sourceCount": 1,
+      "updated": "",
+      "summary": "1 source path feeding 2 wiki pages.",
+      "obsidianPath": "References/reading-list.md",
+      "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=References%2Freading-list.md",
+      "renderPath": "?L=2&group=source_provenance",
+      "sourcePaths": [
+        "References/reading-list.md"
+      ],
+      "wikiPath": "",
+      "wikiKey": "raw-references",
+      "aliases": [],
+      "markdownPreview": "- References/reading-list.md",
+      "relatedNodeIds": [
+        "concepts-linking-discipline",
+        "sources-capture-inbox-digest"
+      ]
+    },
+    {
+      "id": "sources-capture-inbox-digest",
+      "kind": "wiki_page",
+      "title": "Capture Inbox Digest",
+      "type": "source_digest",
+      "status": "seed",
+      "layer": "llm_wiki",
+      "group": "source_provenance",
+      "atlasOrder": 1,
+      "tags": [
+        "llm-wiki",
+        "source-digest"
+      ],
+      "sourceCount": 3,
+      "updated": "2026-06-29",
+      "summary": "A short digest showing how rough notes become traceable wiki material.",
+      "obsidianPath": "_llm_wiki/sources/capture-inbox-digest.md",
+      "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=_llm_wiki%2Fsources%2Fcapture-inbox-digest.md",
+      "renderPath": "?L=3&node=sources-capture-inbox-digest",
+      "sourcePaths": [
+        "Raw Notes/capture-inbox.md",
+        "References/reading-list.md",
+        "https://example.com/source-method"
+      ],
+      "wikiPath": "sources/capture-inbox-digest.md",
+      "wikiKey": "sources/capture-inbox-digest",
+      "aliases": [
+        "Capture inbox digest"
+      ],
+      "markdownPreview": "## Summary\n\nThis digest shows how unstructured capture notes, reference lists, and web links can become a traceable input layer for the LLM Wiki.\n\n## Source Set\n\n- `Raw Notes/capture-inbox.md` keeps rough observations.\n- `References/reading-list.md` records useful sources.\n- The web link stands in for any external source.\n\n## Use In The Atlas\n\nThe digest stays in the LLM Wiki layer. Its `source_paths` create Raw Source clusters automatically, so the atlas can show provenance without drawing every note-to-note link."
+    },
+    {
+      "id": "index",
+      "kind": "wiki_page",
+      "title": "Demo LLM Wiki Index",
+      "type": "llm_wiki_index",
+      "status": "active",
+      "layer": "llm_wiki",
+      "group": "wiki_operations",
+      "atlasOrder": 1,
+      "tags": [
+        "llm-wiki",
+        "index"
+      ],
+      "sourceCount": 1,
+      "updated": "2026-06-29",
+      "summary": "Entry point for the demo LLM Wiki layer.",
+      "obsidianPath": "_llm_wiki/index.md",
+      "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=_llm_wiki%2Findex.md",
+      "renderPath": "?L=3&node=index",
+      "sourcePaths": [
+        "Raw Notes/capture-inbox.md"
+      ],
+      "wikiPath": "index.md",
+      "wikiKey": "index",
+      "aliases": [
+        "Demo LLM Wiki Index"
+      ],
+      "markdownPreview": "This page is the entry point for a small demo vault. It shows the expected shape of an LLM Wiki without assuming any specific research domain.\n\n## Active Pages\n\n| Page | Type | Role |\n|---|---|---|\n| [[_llm_wiki/sources/capture-inbox-digest|Capture Inbox Digest]] | source_digest | Turns raw notes into traceable wiki input. |\n| [[_llm_wiki/concepts/knowledge-spine|Knowledge Spine]] | concept | Defines the stable topic layer. |\n| [[_llm_wiki/concepts/linking-discipline|Linking Discipline]] | concept | Explains how links stay useful without becoming a dense graph. |\n| [[_llm_wiki/synthesis/working-knowledge-map|Working Knowledge Map]] | synthesis | Connects raw notes, wiki pages, and outputs. |\n\n## Maintenance Notes\n\n- Keep source paths traceable.\n- Use atlas frontmatter for explicit placement.\n- Promote output-ready material into an output folder or publishing workflow."
+    },
+    {
+      "id": "log",
+      "kind": "wiki_page",
+      "title": "Demo LLM Wiki Log",
+      "type": "llm_wiki_log",
+      "status": "active",
+      "layer": "llm_wiki",
+      "group": "wiki_operations",
+      "atlasOrder": 2,
+      "tags": [
+        "llm-wiki",
+        "log"
+      ],
+      "sourceCount": 0,
+      "updated": "2026-06-29",
+      "summary": "Demo maintenance log for atlas-compatible wiki updates.",
+      "obsidianPath": "_llm_wiki/log.md",
+      "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=_llm_wiki%2Flog.md",
+      "renderPath": "?L=3&node=log",
+      "sourcePaths": [],
+      "wikiPath": "log.md",
+      "wikiKey": "log",
+      "aliases": [],
+      "markdownPreview": "Append short maintenance entries here when the wiki layer changes.\n\n## 2026-06-29 | Initialize Demo Wiki\n\n- Added a source digest, two concept pages, and one synthesis page.\n- Added atlas placement fields to each page.\n- Kept raw notes separate from the wiki layer."
+    },
+    {
+      "id": "concepts-knowledge-spine",
+      "kind": "wiki_page",
+      "title": "Knowledge Spine",
+      "type": "concept",
+      "status": "active",
+      "layer": "knowledge_spine",
+      "group": "core_topics",
+      "atlasOrder": 1,
+      "tags": [
+        "llm-wiki",
+        "concept",
+        "core"
+      ],
+      "sourceCount": 2,
+      "updated": "2026-06-29",
+      "summary": "The knowledge spine is the small set of stable topics that organize a vault.",
+      "obsidianPath": "_llm_wiki/concepts/knowledge-spine.md",
+      "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=_llm_wiki%2Fconcepts%2Fknowledge-spine.md",
+      "renderPath": "?L=3&node=concepts-knowledge-spine",
+      "sourcePaths": [
+        "Raw Notes/capture-inbox.md",
+        "_llm_wiki/sources/capture-inbox-digest.md"
+      ],
+      "wikiPath": "concepts/knowledge-spine.md",
+      "wikiKey": "concepts/knowledge-spine",
+      "aliases": [
+        "Knowledge Spine"
+      ],
+      "markdownPreview": "## Working Definition\n\nThe knowledge spine is the small set of stable topics, questions, or decision areas that organize a vault over time.\n\nIt is intentionally smaller than the full link network. The spine gives the atlas a readable structure, while ordinary links remain available inside the wiki pages.\n\n## Practical Rule\n\nPut a page in the spine only when it helps a reader understand the shape of the whole vault.\n\n## Maintenance Questions\n\n- Is this topic stable enough to guide future notes?\n- Does it connect multiple source digests or concept pages?\n- Would removing it make the atlas harder to navigate?"
+    },
+    {
+      "id": "concepts-linking-discipline",
+      "kind": "wiki_page",
+      "title": "Linking Discipline",
+      "type": "concept",
+      "status": "active",
+      "layer": "methods_concepts_workflows",
+      "group": "concepts",
+      "atlasOrder": 1,
+      "tags": [
+        "llm-wiki",
+        "concept",
+        "definition"
+      ],
+      "sourceCount": 2,
+      "updated": "2026-06-29",
+      "summary": "Linking discipline keeps the atlas useful by limiting visual complexity.",
+      "obsidianPath": "_llm_wiki/concepts/linking-discipline.md",
+      "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=_llm_wiki%2Fconcepts%2Flinking-discipline.md",
+      "renderPath": "?L=3&node=concepts-linking-discipline",
+      "sourcePaths": [
+        "Raw Notes/capture-inbox.md",
+        "References/reading-list.md"
+      ],
+      "wikiPath": "concepts/linking-discipline.md",
+      "wikiKey": "concepts/linking-discipline",
+      "aliases": [
+        "Linking Discipline"
+      ],
+      "markdownPreview": "## Working Definition\n\nLinking discipline means using links for traceability and navigation without turning the atlas into an unreadable graph.\n\n## Why It Matters\n\nMost vaults contain many cross-links. Drawing all of them at once usually hides the structure that a reader needs. A layered atlas keeps the main organization visible and leaves detailed links inside the page body.\n\n## Operating Rule\n\nUse layers and groups for the atlas. Use page links and source paths for detail."
+    },
+    {
+      "id": "synthesis-working-knowledge-map",
+      "kind": "wiki_page",
+      "title": "Working Knowledge Map",
+      "type": "synthesis",
+      "status": "active",
+      "layer": "outputs",
+      "group": "outputs",
+      "atlasOrder": 1,
+      "tags": [
+        "llm-wiki",
+        "synthesis",
+        "output"
+      ],
+      "sourceCount": 3,
+      "updated": "2026-06-29",
+      "summary": "A demo output showing how raw sources, wiki pages, and an atlas view can work together.",
+      "obsidianPath": "_llm_wiki/synthesis/working-knowledge-map.md",
+      "obsidianUri": "obsidian://open?vault=Demo+Knowledge+Vault&file=_llm_wiki%2Fsynthesis%2Fworking-knowledge-map.md",
+      "renderPath": "?L=3&node=synthesis-working-knowledge-map",
+      "sourcePaths": [
+        "_llm_wiki/sources/capture-inbox-digest.md",
+        "_llm_wiki/concepts/knowledge-spine.md",
+        "Outputs/working-map-brief.md"
+      ],
+      "wikiPath": "synthesis/working-knowledge-map.md",
+      "wikiKey": "synthesis/working-knowledge-map",
+      "aliases": [
+        "Working knowledge map"
+      ],
+      "markdownPreview": "## Summary\n\nA working knowledge map starts with raw sources, turns selected material into LLM Wiki pages, and renders the wiki as a layered atlas.\n\n## Current Shape\n\n## Use In The Atlas\n\nThis synthesis is placed in Outputs because it is written as a shareable explanation rather than a raw note or internal concept."
+    }
+  ],
+  "edges": []
+}

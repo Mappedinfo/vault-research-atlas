@@ -1,0 +1,27 @@
+{
+  "name": "vault-research-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run generate && vite --host 127.0.0.1",
+    "generate": "node scripts/generate-atlas.mjs",
+    "validate": "node scripts/validate-atlas.mjs",
+    "smoke:ui": "node scripts/smoke-ui.mjs",
+    "build": "npm run generate && tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "playwright": "^1.61.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0"
+  }
+}

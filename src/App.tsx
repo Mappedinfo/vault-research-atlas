@@ -1,0 +1,624 @@
+import {
+  ArrowLeft,
+  BookOpen,
+  Database,
+  ExternalLink,
+  FileText,
+  Layers3,
+  Map as MapIcon,
+  Network,
+  PanelTop,
+  Route,
+  SlidersHorizontal,
+  Target,
+} from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import type { AtlasData, AtlasGroup, AtlasLayer, AtlasNode, RouteState } from "./types";
+
+const layerIcons = {
+  raw_sources: Database,
+  llm_wiki: BookOpen,
+  knowledge_spine: Target,
+  methods_concepts_workflows: SlidersHorizontal,
+  outputs: FileText,
+};
+
+function parseRoute(): RouteState {
+  const params = new URLSearchParams(window.location.search);
+  const level = params.get("L");
+  return {
+    level: level === "2" || level === "3" ? level : "1",
+    group: params.get("group") || undefined,
+    node: params.get("node") || undefined,
+  };
+}
+
+function pushRoute(next: RouteState) {
+  const params = new URLSearchParams();
+  params.set("L", next.level);
+  if (next.group) {
+    params.set("group", next.group);
+  }
+  if (next.node) {
+    params.set("node", next.node);
+  }
+  const url = `${window.location.pathname}?${params.toString()}`;
+  window.history.pushState({}, "", url);
+}
+
+export default function App() {
+  const [atlas, setAtlas] = useState<AtlasData | null>(null);
+  const [route, setRoute] = useState<RouteState>(() => parseRoute());
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}atlas.json`)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Unable to load atlas.json (${response.status})`);
+        }
+        return response.json() as Promise<AtlasData>;
+      })
+      .then(setAtlas)
+      .catch((err: Error) => setError(err.message));
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => setRoute(parseRoute());
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  const navigate = (next: RouteState) => {
+    pushRoute(next);
+    setRoute(next);
+  };
+
+  if (error) {
+    return <ShellError message={error} />;
+  }
+
+  if (!atlas) {
+    return <ShellLoading />;
+  }
+
+  const groupsById = indexById(atlas.groups);
+  const layersById = indexById(atlas.layers);
+  const defaultGroup = chooseDefaultGroup(atlas);
+  const selectedGroup = route.group ? groupsById.get(route.group) : undefined;
+  const selectedNode = route.node ? atlas.nodes.find((node) => node.id === route.node) : undefined;
+
+  return (
+    <main className="app-shell">
+      <TopBar atlas={atlas} route={route} defaultGroup={defaultGroup} navigate={navigate} />
+      {route.level === "3" ? (
+        <NodeDetail
+          atlas={atlas}
+          node={selectedNode}
+          group={selectedNode ? groupsById.get(selectedNode.group) : undefined}
+          layer={selectedNode ? layersById.get(selectedNode.layer) : undefined}
+          navigate={navigate}
+        />
+      ) : route.level === "2" ? (
+        <GroupFocus atlas={atlas} group={selectedGroup} navigate={navigate} />
+      ) : (
+        <AtlasOverview atlas={atlas} navigate={navigate} />
+      )}
+    </main>
+  );
+}
+
+function ShellLoading() {
+  return (
+    <main className="app-shell">
+      <div className="state-panel">
+        <Layers3 aria-hidden="true" />
+        <span>Loading atlas</span>
+      </div>
+    </main>
+  );
+}
+
+function ShellError({ message }: { message: string }) {
+  return (
+    <main className="app-shell">
+      <div className="state-panel state-panel-error">
+        <Network aria-hidden="true" />
+        <span>{message}</span>
+      </div>
+    </main>
+  );
+}
+
+function TopBar({
+  atlas,
+  route,
+  defaultGroup,
+  navigate,
+}: {
+  atlas: AtlasData;
+  route: RouteState;
+  defaultGroup?: AtlasGroup;
+  navigate: (next: RouteState) => void;
+}) {
+  return (
+    <header className="top-bar">
+      <div className="brand-lockup">
+        <MapIcon size={22} aria-hidden="true" />
+        <div>
+          <h1>Vault Research Atlas</h1>
+          <div className="pipeline" aria-label="atlas architecture">
+            {atlas.meta.architecture.map((step, index) => (
+              <span key={step}>
+                {index > 0 ? " -> " : ""}
+                {step}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+      <nav className="level-tabs" aria-label="atlas levels">
+        <button
+          className={route.level === "1" ? "active" : ""}
+          onClick={() => navigate({ level: "1" })}
+          type="button"
+        >
+          <Layers3 size={16} aria-hidden="true" />
+          L=1
+        </button>
+        <button
+          className={route.level === "2" ? "active" : ""}
+          onClick={() => navigate({ level: "2", group: route.group || defaultGroup?.id })}
+          type="button"
+        >
+          <PanelTop size={16} aria-hidden="true" />
+          L=2
+        </button>
+        <button
+          className={route.level === "3" ? "active" : ""}
+          onClick={() => {
+            const firstWikiNode = atlas.nodes.find((node) => node.kind === "wiki_page");
+            if (firstWikiNode) {
+              navigate({ level: "3", node: firstWikiNode.id });
+            }
+          }}
+          type="button"
+        >
+          <FileText size={16} aria-hidden="true" />
+          L=3
+        </button>
+      </nav>
+      <div className="meta-strip">
+        <span>{atlas.meta.pageNodeCount} wiki pages</span>
+        <span>{atlas.meta.rawSourceClusterCount} raw clusters</span>
+        <span>{formatDate(atlas.generatedAt)}</span>
+      </div>
+    </header>
+  );
+}
+
+function AtlasOverview({
+  atlas,
+  navigate,
+}: {
+  atlas: AtlasData;
+  navigate: (next: RouteState) => void;
+}) {
+  const groups = atlas.groups.filter((group) =>
+    atlas.nodes.some((node) => node.group === group.id && group.id !== "source_provenance"),
+  );
+
+  return (
+    <div className="atlas-layout">
+      <aside className="group-rail" aria-label="theme groups">
+        {groups.map((group) => (
+          <GroupButton
+            key={group.id}
+            group={group}
+            count={atlas.nodes.filter((node) => node.group === group.id).length}
+            onClick={() => navigate({ level: "2", group: group.id })}
+          />
+        ))}
+      </aside>
+      <section className="layer-stack" aria-label="atlas layers">
+        {atlas.layers.map((layer) => (
+          <LayerBand
+            key={layer.id}
+            layer={layer}
+            nodes={atlas.nodes.filter((node) => node.layer === layer.id)}
+            atlas={atlas}
+            navigate={navigate}
+          />
+        ))}
+      </section>
+    </div>
+  );
+}
+
+function GroupFocus({
+  atlas,
+  group,
+  navigate,
+}: {
+  atlas: AtlasData;
+  group?: AtlasGroup;
+  navigate: (next: RouteState) => void;
+}) {
+  const activeGroup = group || chooseDefaultGroup(atlas) || atlas.groups[0];
+  const groupNodes = atlas.nodes.filter((node) => node.group === activeGroup.id);
+
+  return (
+    <section className="focus-view">
+      <div className="view-toolbar">
+        <button className="text-button" onClick={() => navigate({ level: "1" })} type="button">
+          <ArrowLeft size={16} aria-hidden="true" />
+          L=1
+        </button>
+        <div className="focus-title" style={{ "--accent": activeGroup.accent } as React.CSSProperties}>
+          <span>{activeGroup.title}</span>
+          <small>{groupNodes.length} nodes</small>
+        </div>
+      </div>
+
+      <div className="focus-grid">
+        {atlas.layers.map((layer) => (
+          <LayerColumn
+            key={layer.id}
+            layer={layer}
+            nodes={groupNodes.filter((node) => node.layer === layer.id)}
+            atlas={atlas}
+            navigate={navigate}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function NodeDetail({
+  atlas,
+  node,
+  group,
+  layer,
+  navigate,
+}: {
+  atlas: AtlasData;
+  node?: AtlasNode;
+  group?: AtlasGroup;
+  layer?: AtlasLayer;
+  navigate: (next: RouteState) => void;
+}) {
+  if (!node) {
+    return (
+      <section className="focus-view">
+        <div className="view-toolbar">
+          <button className="text-button" onClick={() => navigate({ level: "1" })} type="button">
+            <ArrowLeft size={16} aria-hidden="true" />
+            L=1
+          </button>
+        </div>
+        <div className="state-panel">
+          <FileText aria-hidden="true" />
+          <span>Node not found</span>
+        </div>
+      </section>
+    );
+  }
+
+  const relatedNodes =
+    node.relatedNodeIds?.map((id) => atlas.nodes.find((candidate) => candidate.id === id)).filter(isNode) || [];
+
+  return (
+    <article className="detail-view">
+      <div className="view-toolbar">
+        <button
+          className="text-button"
+          onClick={() => navigate({ level: "2", group: node.group })}
+          type="button"
+        >
+          <ArrowLeft size={16} aria-hidden="true" />
+          {group?.title || "Group"}
+        </button>
+        <div className="detail-actions">
+          {node.obsidianUri ? (
+            <a className="text-button" href={node.obsidianUri} title="Open in Obsidian">
+              <ExternalLink size={16} aria-hidden="true" />
+              Obsidian
+            </a>
+          ) : null}
+        </div>
+      </div>
+
+      <header className="detail-head" style={{ "--accent": layer?.accent || group?.accent } as React.CSSProperties}>
+        <div className="type-line">
+          <span>{layer?.title || node.layer}</span>
+          <span>{group?.title || node.group}</span>
+          <span>{node.type}</span>
+          <span>{node.status}</span>
+        </div>
+        <h2>{node.title}</h2>
+        <p>{node.summary}</p>
+      </header>
+
+      <div className="detail-body">
+        <section className="detail-main">
+          <MetadataGrid node={node} />
+          <MarkdownPreview markdown={node.markdownPreview || node.summary} />
+        </section>
+
+        <aside className="source-panel">
+          <h3>Source Paths</h3>
+          <div className="source-list">
+            {node.sourcePaths.length > 0 ? (
+              node.sourcePaths.slice(0, 18).map((sourcePath) => (
+                <code key={sourcePath} title={sourcePath}>
+                  {sourcePath}
+                </code>
+              ))
+            ) : (
+              <span className="muted">No source paths</span>
+            )}
+          </div>
+          {relatedNodes.length > 0 ? (
+            <>
+              <h3>Wiki Pages</h3>
+              <div className="related-list">
+                {relatedNodes.map((related) => (
+                  <button
+                    key={related.id}
+                    type="button"
+                    onClick={() => navigate({ level: "3", node: related.id })}
+                  >
+                    {related.title}
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : null}
+        </aside>
+      </div>
+    </article>
+  );
+}
+
+function LayerBand({
+  layer,
+  nodes,
+  atlas,
+  navigate,
+}: {
+  layer: AtlasLayer;
+  nodes: AtlasNode[];
+  atlas: AtlasData;
+  navigate: (next: RouteState) => void;
+}) {
+  const Icon = layerIcons[layer.id as keyof typeof layerIcons] || Layers3;
+
+  return (
+    <section className="layer-band" style={{ "--accent": layer.accent } as React.CSSProperties}>
+      <div className="layer-label">
+        <Icon size={18} aria-hidden="true" />
+        <div>
+          <h2>{layer.title}</h2>
+          <p>{layer.description}</p>
+        </div>
+        <span>{nodes.length}</span>
+      </div>
+      <div className="node-grid">
+        {nodes.length > 0 ? (
+          nodes.map((node) => (
+            <NodeCard
+              key={node.id}
+              node={node}
+              group={atlas.groups.find((candidate) => candidate.id === node.group)}
+              onOpen={() =>
+                node.kind === "wiki_page"
+                  ? navigate({ level: "3", node: node.id })
+                  : navigate({ level: "3", node: node.id })
+              }
+            />
+          ))
+        ) : (
+          <div className="empty-slot">No mapped nodes yet</div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function LayerColumn({
+  layer,
+  nodes,
+  atlas,
+  navigate,
+}: {
+  layer: AtlasLayer;
+  nodes: AtlasNode[];
+  atlas: AtlasData;
+  navigate: (next: RouteState) => void;
+}) {
+  return (
+    <section className="layer-column" style={{ "--accent": layer.accent } as React.CSSProperties}>
+      <div className="column-head">
+        <span>{layer.shortTitle}</span>
+        <small>{nodes.length}</small>
+      </div>
+      <div className="column-nodes">
+        {nodes.length > 0 ? (
+          nodes.map((node) => (
+            <NodeCard
+              key={node.id}
+              node={node}
+              group={atlas.groups.find((candidate) => candidate.id === node.group)}
+              compact
+              onOpen={() => navigate({ level: "3", node: node.id })}
+            />
+          ))
+        ) : (
+          <div className="empty-slot">Empty</div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function NodeCard({
+  node,
+  group,
+  compact = false,
+  onOpen,
+}: {
+  node: AtlasNode;
+  group?: AtlasGroup;
+  compact?: boolean;
+  onOpen: () => void;
+}) {
+  return (
+    <article
+      className={`node-card ${compact ? "compact" : ""}`}
+      onClick={onOpen}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onOpen();
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      style={{ "--group": group?.accent || "#76706A" } as React.CSSProperties}
+    >
+      <div className="node-meta">
+        <span>{node.type.replace(/_/g, " ")}</span>
+        <span>{node.sourceCount} src</span>
+      </div>
+      <h3>{node.title}</h3>
+      {!compact ? <p>{node.summary}</p> : null}
+      <footer>
+        <span>{group?.title || node.group}</span>
+        {node.obsidianUri ? (
+          <a
+            href={node.obsidianUri}
+            title="Open in Obsidian"
+            aria-label={`Open ${node.title} in Obsidian`}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <ExternalLink size={15} aria-hidden="true" />
+          </a>
+        ) : null}
+      </footer>
+    </article>
+  );
+}
+
+function GroupButton({
+  group,
+  count,
+  onClick,
+}: {
+  group: AtlasGroup;
+  count: number;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      className="group-button"
+      onClick={onClick}
+      style={{ "--accent": group.accent } as React.CSSProperties}
+      type="button"
+    >
+      <Route size={16} aria-hidden="true" />
+      <span>{group.title}</span>
+      <small>{count}</small>
+    </button>
+  );
+}
+
+function MetadataGrid({ node }: { node: AtlasNode }) {
+  return (
+    <dl className="metadata-grid">
+      <div>
+        <dt>Updated</dt>
+        <dd>{node.updated || "n/a"}</dd>
+      </div>
+      <div>
+        <dt>Source Count</dt>
+        <dd>{node.sourceCount}</dd>
+      </div>
+      <div>
+        <dt>Obsidian Path</dt>
+        <dd title={node.obsidianPath}>{node.obsidianPath || "n/a"}</dd>
+      </div>
+      <div>
+        <dt>Tags</dt>
+        <dd>{node.tags.length > 0 ? node.tags.join(", ") : "n/a"}</dd>
+      </div>
+    </dl>
+  );
+}
+
+function MarkdownPreview({ markdown }: { markdown: string }) {
+  const blocks = markdown
+    .split(/\n{2,}/)
+    .map((block) => block.trim())
+    .filter(Boolean);
+
+  return (
+    <div className="markdown-preview">
+      {blocks.map((block, index) => {
+        if (block.startsWith("## ")) {
+          return <h3 key={index}>{block.replace(/^##\s+/, "")}</h3>;
+        }
+        if (block.startsWith("### ")) {
+          return <h4 key={index}>{block.replace(/^###\s+/, "")}</h4>;
+        }
+        if (block.split("\n").every((line) => line.startsWith("- "))) {
+          return (
+            <ul key={index}>
+              {block.split("\n").map((line) => (
+                <li key={line}>{line.replace(/^-\s+/, "")}</li>
+              ))}
+            </ul>
+          );
+        }
+        if (block.includes("|---") || block.startsWith("|")) {
+          return <pre key={index}>{block}</pre>;
+        }
+        return <p key={index}>{block}</p>;
+      })}
+    </div>
+  );
+}
+
+function indexById<T extends { id: string }>(items: T[]) {
+  return new Map(items.map((item) => [item.id, item]));
+}
+
+function chooseDefaultGroup(atlas: AtlasData) {
+  const contentGroup = atlas.groups.find((group) =>
+    atlas.nodes.some(
+      (node) =>
+        node.group === group.id &&
+        group.id !== "source_provenance" &&
+        group.id !== "wiki_operations",
+    ),
+  );
+  if (contentGroup) {
+    return contentGroup;
+  }
+  return atlas.groups.find((group) =>
+    atlas.nodes.some((node) => node.group === group.id && group.id !== "source_provenance"),
+  );
+}
+
+function formatDate(value: string) {
+  return new Intl.DateTimeFormat("en", {
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(value));
+}
+
+function isNode(value: AtlasNode | undefined): value is AtlasNode {
+  return Boolean(value);
+}

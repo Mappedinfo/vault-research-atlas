@@ -1,0 +1,5 @@
+{
+  "vaultRoot": "./examples/demo-vault",
+  "vaultName": "Demo Knowledge Vault",
+  "wikiRoot": "_llm_wiki"
+}

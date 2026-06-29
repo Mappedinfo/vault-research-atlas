@@ -1,0 +1,5 @@
+{
+  "vaultRoot": "/absolute/path/to/your/obsidian-vault",
+  "vaultName": "Your Vault Name",
+  "wikiRoot": "_llm_wiki"
+}
