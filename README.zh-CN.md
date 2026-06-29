@@ -33,9 +33,18 @@ your-vault/
   Outputs/
 ```
 
-本项目读取 `_llm_wiki/**/*.md`，解析 frontmatter 和标题，生成 `public/atlas.json`，再用 React/Vite 渲染 atlas。
+本项目读取 `_llm_wiki/**/*.md`，解析 frontmatter 和标题，生成 `public/atlas.json`，再用 React/Vite 渲染 atlas 与 reading pages。
 
 源 vault 对本项目保持只读。生成文件只写在本仓库内。
+
+## Atlas 与 Reading Pages
+
+界面分成两层：
+
+- Atlas 页面（`L=1` 和 `L=2`）由程序生成，展示层级、分组、卡片、数量、链接和 source provenance。
+- Reading 页面（`L=3`）渲染 `_llm_wiki` 中 AI 已经写好的完整 Markdown 正文，包含目录、GFM 表格/列表/代码块，以及状态、标签、更新时间、source paths、Obsidian 链接等证据面板。
+
+浏览器端不做 AI 生成。人类可读内容应该已经作为 `source_digest`、`concept`、`synthesis` 或 `overview` 页面写入 LLM Wiki。
 
 ## 快速开始
 
@@ -118,6 +127,13 @@ tags:
 
 如果页面没有这些字段，生成器会使用本仓库里的 overrides 和通用规则。
 
+推荐页面类型：
+
+- `source_digest`：说明原始来源说了什么、证据等级、可用 claims 和 gaps。
+- `concept`：定义、边界、常见误区、相关概念和 source basis。
+- `synthesis`：比较、路线、论证、判断和不确定性。
+- `overview`：某个主题或项目区域的人类可读入口页。
+
 ## 层级与分组
 
 默认五层：
@@ -150,7 +166,21 @@ config/atlas.layers.json
 
 - `?L=1`：完整分层 atlas。
 - `?L=2&group=core_topics`：某个分组的聚焦视图。
-- `?L=3&node=concepts-example-concept`：节点详情页，包含元数据、正文预览、source paths 和 Obsidian URI。
+- `?L=3&node=concepts-example-concept`：reading page，包含完整整理后的 Markdown、目录、证据元数据、source paths 和 Obsidian URI。
+
+## AI Content Skill
+
+本仓库包含一个 repo-local Codex skill：
+
+```text
+skills/vault-atlas-content
+```
+
+它用于按照 `raw sources -> LLM Wiki -> atlas` 方法生产 LLM Wiki 页面。skill 内包含内容架构、frontmatter schema、reading page patterns、证据边界，以及一个审计脚本：
+
+```bash
+python3 skills/vault-atlas-content/scripts/audit_llm_wiki.py /path/to/vault/_llm_wiki --layers-config config/atlas.layers.json
+```
 
 ## 验证
 

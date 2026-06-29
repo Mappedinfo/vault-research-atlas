@@ -75,6 +75,8 @@ async function main() {
       wikiKey,
       aliases: asStringArray(parsed.frontmatter.aliases),
       markdownPreview: parsed.preview,
+      contentMarkdown: parsed.body,
+      headings: extractHeadings(parsed.body),
     });
   }
 
@@ -507,6 +509,22 @@ function buildRawSourceClusters(pageNodes, vaultName, rawSourceRules) {
         wikiKey: id,
         aliases: [],
         markdownPreview: sourcePaths.slice(0, 12).map((sourcePath) => `- ${sourcePath}`).join("\n"),
+        contentMarkdown: [
+          `# ${cluster.title}`,
+          "",
+          `${sourcePaths.length} source path${sourcePaths.length === 1 ? "" : "s"} feeding ${cluster.pages.size} wiki page${cluster.pages.size === 1 ? "" : "s"}.`,
+          "",
+          "## Source Paths",
+          "",
+          ...sourcePaths.map((sourcePath) => `- ${sourcePath}`),
+        ].join("\n"),
+        headings: [
+          {
+            id: "source-paths",
+            depth: 2,
+            text: "Source Paths",
+          },
+        ],
         relatedNodeIds: [...cluster.pages].sort(),
       };
     });
@@ -584,6 +602,33 @@ function trimMarkdown(value, maxLength) {
   return `${normalized.slice(0, maxLength - 1).trim()}…`;
 }
 
+function extractHeadings(markdown) {
+  const counts = new Map();
+  const withoutFences = markdown.replace(/```[\s\S]*?```/g, "");
+  return withoutFences
+    .split(/\r?\n/)
+    .map((line) => {
+      const match = line.match(/^(#{1,4})\s+(.+?)\s*#*$/);
+      if (!match) {
+        return null;
+      }
+      const text = cleanInlineMarkdown(match[2]);
+      return {
+        id: uniqueHeadingId(text, counts),
+        depth: match[1].length,
+        text,
+      };
+    })
+    .filter(Boolean);
+}
+
+function uniqueHeadingId(text, counts) {
+  const base = slugify(text);
+  const count = counts.get(base) || 0;
+  counts.set(base, count + 1);
+  return count === 0 ? base : `${base}-${count + 1}`;
+}
+
 function toNumber(value, fallback) {
   return typeof value === "number" && Number.isFinite(value) ? value : fallback;
 }
@@ -654,11 +699,15 @@ function sortNodes(nodes, atlasConfig) {
 }
 
 function titleize(value) {
-  return value
+  const title = value
     .replace(/[-_]+/g, " ")
     .replace(/\s+/g, " ")
     .trim()
-    .replace(/\b[a-z]/g, (char) => char.toUpperCase()) || "Sources";
+    .replace(/\b[a-z]/g, (char) => char.toUpperCase());
+
+  return (
+    title.replace(/\b(Llm|Ai|Api|Pdf|Url)\b/g, (term) => term.toUpperCase()) || "Sources"
+  );
 }
 
 function hashString(value) {

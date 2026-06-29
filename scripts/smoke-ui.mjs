@@ -28,6 +28,8 @@ const checks = [
     viewport: { width: 1440, height: 950 },
     expect: {
       headingIncludes: focusNode.title,
+      readingArticles: 1,
+      minOutlineLinks: focusNode.headings?.length > 0 ? 1 : 0,
       minSourceCodes: nodeSourceExpectation,
       minBodyText: 500,
     },
@@ -44,6 +46,8 @@ const checks = [
     viewport: { width: 390, height: 840 },
     expect: {
       headingIncludes: focusNode.title,
+      readingArticles: 1,
+      minOutlineLinks: focusNode.headings?.length > 0 ? 1 : 0,
       minSourceCodes: nodeSourceExpectation,
       minBodyText: 500,
     },
@@ -78,6 +82,8 @@ try {
       layerBands: document.querySelectorAll(".layer-band").length,
       layerColumns: document.querySelectorAll(".layer-column").length,
       nodeCards: document.querySelectorAll(".node-card").length,
+      readingArticles: document.querySelectorAll(".reading-article").length,
+      outlineLinks: document.querySelectorAll(".reading-outline a").length,
       sourceCodes: document.querySelectorAll(".source-list code").length,
       bodyTextLength: document.body.innerText.length,
       scrollWidth: document.documentElement.scrollWidth,
@@ -125,6 +131,16 @@ for (const result of results) {
   }
   if (expect.minCards !== undefined && metrics.nodeCards < expect.minCards) {
     failures.push(`${result.name}: expected at least ${expect.minCards} node cards, found ${metrics.nodeCards}`);
+  }
+  if (expect.readingArticles !== undefined && metrics.readingArticles !== expect.readingArticles) {
+    failures.push(
+      `${result.name}: expected ${expect.readingArticles} reading article, found ${metrics.readingArticles}`,
+    );
+  }
+  if (expect.minOutlineLinks !== undefined && metrics.outlineLinks < expect.minOutlineLinks) {
+    failures.push(
+      `${result.name}: expected at least ${expect.minOutlineLinks} outline links, found ${metrics.outlineLinks}`,
+    );
   }
   if (expect.minSourceCodes !== undefined && metrics.sourceCodes < expect.minSourceCodes) {
     failures.push(

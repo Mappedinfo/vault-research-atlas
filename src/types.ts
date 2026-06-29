@@ -13,6 +13,12 @@ export interface AtlasGroup {
   accent: string;
 }
 
+export interface AtlasHeading {
+  id: string;
+  depth: number;
+  text: string;
+}
+
 export interface AtlasNode {
   id: string;
   kind: "wiki_page" | "raw_cluster";
@@ -34,6 +40,8 @@ export interface AtlasNode {
   wikiKey: string;
   aliases: string[];
   markdownPreview: string;
+  contentMarkdown: string;
+  headings: AtlasHeading[];
   relatedNodeIds?: string[];
 }
 

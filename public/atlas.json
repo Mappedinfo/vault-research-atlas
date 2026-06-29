@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-06-29T15:08:14.223Z",
+  "generatedAt": "2026-06-29T15:31:50.608Z",
   "meta": {
     "title": "Vault Research Atlas",
     "architecture": [
@@ -122,6 +122,14 @@
       "wikiKey": "raw-draft_outputs",
       "aliases": [],
       "markdownPreview": "- Outputs/working-map-brief.md",
+      "contentMarkdown": "# Draft Outputs\n\n1 source path feeding 1 wiki page.\n\n## Source Paths\n\n- Outputs/working-map-brief.md",
+      "headings": [
+        {
+          "id": "source-paths",
+          "depth": 2,
+          "text": "Source Paths"
+        }
+      ],
       "relatedNodeIds": [
         "synthesis-working-knowledge-map"
       ]
@@ -151,6 +159,14 @@
       "wikiKey": "raw-external_web_sources",
       "aliases": [],
       "markdownPreview": "- https://example.com/source-method",
+      "contentMarkdown": "# External Web Sources\n\n1 source path feeding 1 wiki page.\n\n## Source Paths\n\n- https://example.com/source-method",
+      "headings": [
+        {
+          "id": "source-paths",
+          "depth": 2,
+          "text": "Source Paths"
+        }
+      ],
       "relatedNodeIds": [
         "sources-capture-inbox-digest"
       ]
@@ -158,7 +174,7 @@
     {
       "id": "raw-llm-wiki",
       "kind": "raw_cluster",
-      "title": "Llm Wiki",
+      "title": "LLM Wiki",
       "type": "raw_source_cluster",
       "status": "derived",
       "layer": "raw_sources",
@@ -181,6 +197,14 @@
       "wikiKey": "raw-llm-wiki",
       "aliases": [],
       "markdownPreview": "- _llm_wiki/concepts/knowledge-spine.md\n- _llm_wiki/sources/capture-inbox-digest.md",
+      "contentMarkdown": "# LLM Wiki\n\n2 source paths feeding 2 wiki pages.\n\n## Source Paths\n\n- _llm_wiki/concepts/knowledge-spine.md\n- _llm_wiki/sources/capture-inbox-digest.md",
+      "headings": [
+        {
+          "id": "source-paths",
+          "depth": 2,
+          "text": "Source Paths"
+        }
+      ],
       "relatedNodeIds": [
         "concepts-knowledge-spine",
         "synthesis-working-knowledge-map"
@@ -211,6 +235,14 @@
       "wikiKey": "raw-raw_notes",
       "aliases": [],
       "markdownPreview": "- Raw Notes/capture-inbox.md",
+      "contentMarkdown": "# Raw Notes\n\n1 source path feeding 4 wiki pages.\n\n## Source Paths\n\n- Raw Notes/capture-inbox.md",
+      "headings": [
+        {
+          "id": "source-paths",
+          "depth": 2,
+          "text": "Source Paths"
+        }
+      ],
       "relatedNodeIds": [
         "concepts-knowledge-spine",
         "concepts-linking-discipline",
@@ -243,6 +275,14 @@
       "wikiKey": "raw-references",
       "aliases": [],
       "markdownPreview": "- References/reading-list.md",
+      "contentMarkdown": "# References\n\n1 source path feeding 2 wiki pages.\n\n## Source Paths\n\n- References/reading-list.md",
+      "headings": [
+        {
+          "id": "source-paths",
+          "depth": 2,
+          "text": "Source Paths"
+        }
+      ],
       "relatedNodeIds": [
         "concepts-linking-discipline",
         "sources-capture-inbox-digest"
@@ -277,7 +317,30 @@
       "aliases": [
         "Capture inbox digest"
       ],
-      "markdownPreview": "## Summary\n\nThis digest shows how unstructured capture notes, reference lists, and web links can become a traceable input layer for the LLM Wiki.\n\n## Source Set\n\n- `Raw Notes/capture-inbox.md` keeps rough observations.\n- `References/reading-list.md` records useful sources.\n- The web link stands in for any external source.\n\n## Use In The Atlas\n\nThe digest stays in the LLM Wiki layer. Its `source_paths` create Raw Source clusters automatically, so the atlas can show provenance without drawing every note-to-note link."
+      "markdownPreview": "## Summary\n\nThis digest shows how unstructured capture notes, reference lists, and web links can become a traceable input layer for the LLM Wiki.\n\n## Source Set\n\n- `Raw Notes/capture-inbox.md` keeps rough observations.\n- `References/reading-list.md` records useful sources.\n- The web link stands in for any external source.\n\n## Use In The Atlas\n\nThe digest stays in the LLM Wiki layer. Its `source_paths` create Raw Source clusters automatically, so the atlas can show provenance without drawing every note-to-note link.",
+      "contentMarkdown": "# Capture Inbox Digest\n\n## Summary\n\nThis digest shows how unstructured capture notes, reference lists, and web links can become a traceable input layer for the LLM Wiki.\n\n## Source Set\n\n- `Raw Notes/capture-inbox.md` keeps rough observations.\n- `References/reading-list.md` records useful sources.\n- The web link stands in for any external source.\n\n## Use In The Atlas\n\nThe digest stays in the LLM Wiki layer. Its `source_paths` create Raw Source clusters automatically, so the atlas can show provenance without drawing every note-to-note link.\n",
+      "headings": [
+        {
+          "id": "capture-inbox-digest",
+          "depth": 1,
+          "text": "Capture Inbox Digest"
+        },
+        {
+          "id": "summary",
+          "depth": 2,
+          "text": "Summary"
+        },
+        {
+          "id": "source-set",
+          "depth": 2,
+          "text": "Source Set"
+        },
+        {
+          "id": "use-in-the-atlas",
+          "depth": 2,
+          "text": "Use In The Atlas"
+        }
+      ]
     },
     {
       "id": "index",
@@ -306,7 +369,25 @@
       "aliases": [
         "Demo LLM Wiki Index"
       ],
-      "markdownPreview": "This page is the entry point for a small demo vault. It shows the expected shape of an LLM Wiki without assuming any specific research domain.\n\n## Active Pages\n\n| Page | Type | Role |\n|---|---|---|\n| [[_llm_wiki/sources/capture-inbox-digest|Capture Inbox Digest]] | source_digest | Turns raw notes into traceable wiki input. |\n| [[_llm_wiki/concepts/knowledge-spine|Knowledge Spine]] | concept | Defines the stable topic layer. |\n| [[_llm_wiki/concepts/linking-discipline|Linking Discipline]] | concept | Explains how links stay useful without becoming a dense graph. |\n| [[_llm_wiki/synthesis/working-knowledge-map|Working Knowledge Map]] | synthesis | Connects raw notes, wiki pages, and outputs. |\n\n## Maintenance Notes\n\n- Keep source paths traceable.\n- Use atlas frontmatter for explicit placement.\n- Promote output-ready material into an output folder or publishing workflow."
+      "markdownPreview": "This page is the entry point for a small demo vault. It shows the expected shape of an LLM Wiki without assuming any specific research domain.\n\n## Active Pages\n\n| Page | Type | Role |\n|---|---|---|\n| [[_llm_wiki/sources/capture-inbox-digest|Capture Inbox Digest]] | source_digest | Turns raw notes into traceable wiki input. |\n| [[_llm_wiki/concepts/knowledge-spine|Knowledge Spine]] | concept | Defines the stable topic layer. |\n| [[_llm_wiki/concepts/linking-discipline|Linking Discipline]] | concept | Explains how links stay useful without becoming a dense graph. |\n| [[_llm_wiki/synthesis/working-knowledge-map|Working Knowledge Map]] | synthesis | Connects raw notes, wiki pages, and outputs. |\n\n## Maintenance Notes\n\n- Keep source paths traceable.\n- Use atlas frontmatter for explicit placement.\n- Promote output-ready material into an output folder or publishing workflow.",
+      "contentMarkdown": "# Demo LLM Wiki Index\n\nThis page is the entry point for a small demo vault. It shows the expected shape of an LLM Wiki without assuming any specific research domain.\n\n## Active Pages\n\n| Page | Type | Role |\n|---|---|---|\n| [[_llm_wiki/sources/capture-inbox-digest|Capture Inbox Digest]] | source_digest | Turns raw notes into traceable wiki input. |\n| [[_llm_wiki/concepts/knowledge-spine|Knowledge Spine]] | concept | Defines the stable topic layer. |\n| [[_llm_wiki/concepts/linking-discipline|Linking Discipline]] | concept | Explains how links stay useful without becoming a dense graph. |\n| [[_llm_wiki/synthesis/working-knowledge-map|Working Knowledge Map]] | synthesis | Connects raw notes, wiki pages, and outputs. |\n\n## Maintenance Notes\n\n- Keep source paths traceable.\n- Use atlas frontmatter for explicit placement.\n- Promote output-ready material into an output folder or publishing workflow.\n",
+      "headings": [
+        {
+          "id": "demo-llm-wiki-index",
+          "depth": 1,
+          "text": "Demo LLM Wiki Index"
+        },
+        {
+          "id": "active-pages",
+          "depth": 2,
+          "text": "Active Pages"
+        },
+        {
+          "id": "maintenance-notes",
+          "depth": 2,
+          "text": "Maintenance Notes"
+        }
+      ]
     },
     {
       "id": "log",
@@ -331,7 +412,20 @@
       "wikiPath": "log.md",
       "wikiKey": "log",
       "aliases": [],
-      "markdownPreview": "Append short maintenance entries here when the wiki layer changes.\n\n## 2026-06-29 | Initialize Demo Wiki\n\n- Added a source digest, two concept pages, and one synthesis page.\n- Added atlas placement fields to each page.\n- Kept raw notes separate from the wiki layer."
+      "markdownPreview": "Append short maintenance entries here when the wiki layer changes.\n\n## 2026-06-29 | Initialize Demo Wiki\n\n- Added a source digest, two concept pages, and one synthesis page.\n- Added atlas placement fields to each page.\n- Kept raw notes separate from the wiki layer.",
+      "contentMarkdown": "# Demo LLM Wiki Log\n\nAppend short maintenance entries here when the wiki layer changes.\n\n## 2026-06-29 | Initialize Demo Wiki\n\n- Added a source digest, two concept pages, and one synthesis page.\n- Added atlas placement fields to each page.\n- Kept raw notes separate from the wiki layer.\n",
+      "headings": [
+        {
+          "id": "demo-llm-wiki-log",
+          "depth": 1,
+          "text": "Demo LLM Wiki Log"
+        },
+        {
+          "id": "2026-06-29-initialize-demo-wiki",
+          "depth": 2,
+          "text": "2026-06-29 | Initialize Demo Wiki"
+        }
+      ]
     },
     {
       "id": "concepts-knowledge-spine",
@@ -362,7 +456,30 @@
       "aliases": [
         "Knowledge Spine"
       ],
-      "markdownPreview": "## Working Definition\n\nThe knowledge spine is the small set of stable topics, questions, or decision areas that organize a vault over time.\n\nIt is intentionally smaller than the full link network. The spine gives the atlas a readable structure, while ordinary links remain available inside the wiki pages.\n\n## Practical Rule\n\nPut a page in the spine only when it helps a reader understand the shape of the whole vault.\n\n## Maintenance Questions\n\n- Is this topic stable enough to guide future notes?\n- Does it connect multiple source digests or concept pages?\n- Would removing it make the atlas harder to navigate?"
+      "markdownPreview": "## Working Definition\n\nThe knowledge spine is the small set of stable topics, questions, or decision areas that organize a vault over time.\n\nIt is intentionally smaller than the full link network. The spine gives the atlas a readable structure, while ordinary links remain available inside the wiki pages.\n\n## Practical Rule\n\nPut a page in the spine only when it helps a reader understand the shape of the whole vault.\n\n## Maintenance Questions\n\n- Is this topic stable enough to guide future notes?\n- Does it connect multiple source digests or concept pages?\n- Would removing it make the atlas harder to navigate?",
+      "contentMarkdown": "# Knowledge Spine\n\n## Working Definition\n\nThe knowledge spine is the small set of stable topics, questions, or decision areas that organize a vault over time.\n\nIt is intentionally smaller than the full link network. The spine gives the atlas a readable structure, while ordinary links remain available inside the wiki pages.\n\n## Practical Rule\n\nPut a page in the spine only when it helps a reader understand the shape of the whole vault.\n\n## Maintenance Questions\n\n- Is this topic stable enough to guide future notes?\n- Does it connect multiple source digests or concept pages?\n- Would removing it make the atlas harder to navigate?\n",
+      "headings": [
+        {
+          "id": "knowledge-spine",
+          "depth": 1,
+          "text": "Knowledge Spine"
+        },
+        {
+          "id": "working-definition",
+          "depth": 2,
+          "text": "Working Definition"
+        },
+        {
+          "id": "practical-rule",
+          "depth": 2,
+          "text": "Practical Rule"
+        },
+        {
+          "id": "maintenance-questions",
+          "depth": 2,
+          "text": "Maintenance Questions"
+        }
+      ]
     },
     {
       "id": "concepts-linking-discipline",
@@ -393,7 +510,30 @@
       "aliases": [
         "Linking Discipline"
       ],
-      "markdownPreview": "## Working Definition\n\nLinking discipline means using links for traceability and navigation without turning the atlas into an unreadable graph.\n\n## Why It Matters\n\nMost vaults contain many cross-links. Drawing all of them at once usually hides the structure that a reader needs. A layered atlas keeps the main organization visible and leaves detailed links inside the page body.\n\n## Operating Rule\n\nUse layers and groups for the atlas. Use page links and source paths for detail."
+      "markdownPreview": "## Working Definition\n\nLinking discipline means using links for traceability and navigation without turning the atlas into an unreadable graph.\n\n## Why It Matters\n\nMost vaults contain many cross-links. Drawing all of them at once usually hides the structure that a reader needs. A layered atlas keeps the main organization visible and leaves detailed links inside the page body.\n\n## Operating Rule\n\nUse layers and groups for the atlas. Use page links and source paths for detail.",
+      "contentMarkdown": "# Linking Discipline\n\n## Working Definition\n\nLinking discipline means using links for traceability and navigation without turning the atlas into an unreadable graph.\n\n## Why It Matters\n\nMost vaults contain many cross-links. Drawing all of them at once usually hides the structure that a reader needs. A layered atlas keeps the main organization visible and leaves detailed links inside the page body.\n\n## Operating Rule\n\nUse layers and groups for the atlas. Use page links and source paths for detail.\n",
+      "headings": [
+        {
+          "id": "linking-discipline",
+          "depth": 1,
+          "text": "Linking Discipline"
+        },
+        {
+          "id": "working-definition",
+          "depth": 2,
+          "text": "Working Definition"
+        },
+        {
+          "id": "why-it-matters",
+          "depth": 2,
+          "text": "Why It Matters"
+        },
+        {
+          "id": "operating-rule",
+          "depth": 2,
+          "text": "Operating Rule"
+        }
+      ]
     },
     {
       "id": "synthesis-working-knowledge-map",
@@ -425,7 +565,30 @@
       "aliases": [
         "Working knowledge map"
       ],
-      "markdownPreview": "## Summary\n\nA working knowledge map starts with raw sources, turns selected material into LLM Wiki pages, and renders the wiki as a layered atlas.\n\n## Current Shape\n\n## Use In The Atlas\n\nThis synthesis is placed in Outputs because it is written as a shareable explanation rather than a raw note or internal concept."
+      "markdownPreview": "## Summary\n\nA working knowledge map starts with raw sources, turns selected material into LLM Wiki pages, and renders the wiki as a layered atlas.\n\n## Current Shape\n\n## Use In The Atlas\n\nThis synthesis is placed in Outputs because it is written as a shareable explanation rather than a raw note or internal concept.",
+      "contentMarkdown": "# Working Knowledge Map\n\n## Summary\n\nA working knowledge map starts with raw sources, turns selected material into LLM Wiki pages, and renders the wiki as a layered atlas.\n\n## Current Shape\n\n```text\nraw notes and references\n-> source digests and concepts\n-> layered atlas\n-> output-ready briefs\n```\n\n## Use In The Atlas\n\nThis synthesis is placed in Outputs because it is written as a shareable explanation rather than a raw note or internal concept.\n",
+      "headings": [
+        {
+          "id": "working-knowledge-map",
+          "depth": 1,
+          "text": "Working Knowledge Map"
+        },
+        {
+          "id": "summary",
+          "depth": 2,
+          "text": "Summary"
+        },
+        {
+          "id": "current-shape",
+          "depth": 2,
+          "text": "Current Shape"
+        },
+        {
+          "id": "use-in-the-atlas",
+          "depth": 2,
+          "text": "Use In The Atlas"
+        }
+      ]
     }
   ],
   "edges": []

@@ -33,9 +33,18 @@ your-vault/
   Outputs/
 ```
 
-This app reads `_llm_wiki/**/*.md`, parses frontmatter and headings, generates `public/atlas.json`, and renders a React/Vite atlas.
+This app reads `_llm_wiki/**/*.md`, parses frontmatter and headings, generates `public/atlas.json`, and renders a React/Vite atlas plus reading pages.
 
 The source vault is read-only from this app. Generated files stay in this repository.
+
+## Atlas And Reading Pages
+
+The UI has two layers:
+
+- Atlas pages (`L=1` and `L=2`) are program-generated. They show layers, groups, cards, counts, links, and source provenance.
+- Reading pages (`L=3`) render the full AI-authored Markdown body from `_llm_wiki`. They include an outline, GFM tables/lists/code blocks, and an evidence panel with status, tags, updated date, source paths, and Obsidian links.
+
+There is no browser-side AI generation. The human-readable content should already exist in the LLM Wiki as authored `source_digest`, `concept`, `synthesis`, or `overview` pages.
 
 ## Quick Start
 
@@ -118,6 +127,13 @@ Supported atlas fields:
 
 If these fields are absent, the generator uses repo-local overrides and generic rules.
 
+Recommended page types:
+
+- `source_digest`: what the source says, evidence level, usable claims, and gaps.
+- `concept`: definition, boundaries, traps, related ideas, and source basis.
+- `synthesis`: comparison, route, argument, judgment, and uncertainty.
+- `overview`: a human-readable entry page for a theme or project area.
+
 ## Layers And Groups
 
 Default layers:
@@ -150,7 +166,21 @@ Use this file when you want atlas placement without editing source vault pages.
 
 - `?L=1`: full layered atlas.
 - `?L=2&group=core_topics`: group-focused view.
-- `?L=3&node=concepts-example-concept`: node detail view with metadata, preview text, source paths, and an Obsidian URI.
+- `?L=3&node=concepts-example-concept`: reading page with full curated Markdown, outline, evidence metadata, source paths, and an Obsidian URI.
+
+## AI Content Skill
+
+This repo includes a local Codex skill at:
+
+```text
+skills/vault-atlas-content
+```
+
+Use it to produce LLM Wiki pages for the `raw sources -> LLM Wiki -> atlas` method. The skill documents content architecture, frontmatter schema, reading-page patterns, evidence boundaries, and includes an audit script:
+
+```bash
+python3 skills/vault-atlas-content/scripts/audit_llm_wiki.py /path/to/vault/_llm_wiki --layers-config config/atlas.layers.json
+```
 
 ## Validation
 

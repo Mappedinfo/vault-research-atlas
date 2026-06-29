@@ -49,6 +49,9 @@ async function main() {
     assert(Array.isArray(node.sourcePaths), `${node.id} sourcePaths must be an array`);
     assert(typeof node.sourceCount === "number", `${node.id} sourceCount must be a number`);
     assert(typeof node.renderPath === "string" && node.renderPath.length > 0, `${node.id} renderPath missing`);
+    assert(typeof node.markdownPreview === "string", `${node.id} markdownPreview must be a string`);
+    assert(typeof node.contentMarkdown === "string", `${node.id} contentMarkdown must be a string`);
+    assert(Array.isArray(node.headings), `${node.id} headings must be an array`);
 
     if (node.kind === "wiki_page") {
       assert(

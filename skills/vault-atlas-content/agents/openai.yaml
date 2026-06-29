@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vault Atlas Content"
+  short_description: "Create AI-authored LLM Wiki pages for a layered Obsidian atlas."
+  default_prompt: "Use $vault-atlas-content to turn raw Obsidian notes into source digests, concept pages, synthesis pages, and reading overviews with source_paths and atlas frontmatter."

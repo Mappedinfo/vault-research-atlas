@@ -13,7 +13,10 @@ import {
   Target,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import type { AtlasData, AtlasGroup, AtlasLayer, AtlasNode, RouteState } from "./types";
+import type { CSSProperties, ReactNode } from "react";
+import ReactMarkdown, { type Components } from "react-markdown";
+import remarkGfm from "remark-gfm";
+import type { AtlasData, AtlasGroup, AtlasHeading, AtlasLayer, AtlasNode, RouteState } from "./types";
 
 const layerIcons = {
   raw_sources: Database,
@@ -254,7 +257,7 @@ function GroupFocus({
           <ArrowLeft size={16} aria-hidden="true" />
           L=1
         </button>
-        <div className="focus-title" style={{ "--accent": activeGroup.accent } as React.CSSProperties}>
+        <div className="focus-title" style={{ "--accent": activeGroup.accent } as CSSProperties}>
           <span>{activeGroup.title}</span>
           <small>{groupNodes.length} nodes</small>
         </div>
@@ -288,6 +291,26 @@ function NodeDetail({
   layer?: AtlasLayer;
   navigate: (next: RouteState) => void;
 }) {
+  const articleMarkdown = useMemo(
+    () => (node ? stripLeadingTitle(node.contentMarkdown || node.markdownPreview || node.summary, node.title) : ""),
+    [node],
+  );
+  const headings = useMemo(() => {
+    if (!node) {
+      return [];
+    }
+    return node.headings.length > 0
+      ? stripLeadingTitleHeading(node.headings, node.title)
+      : extractMarkdownHeadings(articleMarkdown);
+  }, [articleMarkdown, node]);
+  const relatedNodes = useMemo(
+    () =>
+      node?.relatedNodeIds
+        ?.map((id) => atlas.nodes.find((candidate) => candidate.id === id))
+        .filter(isNode) || [],
+    [atlas.nodes, node],
+  );
+
   if (!node) {
     return (
       <section className="focus-view">
@@ -304,9 +327,6 @@ function NodeDetail({
       </section>
     );
   }
-
-  const relatedNodes =
-    node.relatedNodeIds?.map((id) => atlas.nodes.find((candidate) => candidate.id === id)).filter(isNode) || [];
 
   return (
     <article className="detail-view">
@@ -329,7 +349,7 @@ function NodeDetail({
         </div>
       </div>
 
-      <header className="detail-head" style={{ "--accent": layer?.accent || group?.accent } as React.CSSProperties}>
+      <header className="detail-head" style={{ "--accent": layer?.accent || group?.accent } as CSSProperties}>
         <div className="type-line">
           <span>{layer?.title || node.layer}</span>
           <span>{group?.title || node.group}</span>
@@ -341,12 +361,62 @@ function NodeDetail({
       </header>
 
       <div className="detail-body">
-        <section className="detail-main">
-          <MetadataGrid node={node} />
-          <MarkdownPreview markdown={node.markdownPreview || node.summary} />
+        <aside className="reading-outline" aria-label="Reading outline">
+          <h3>Outline</h3>
+          {headings.length > 0 ? (
+            <nav>
+              {headings.map((heading) => (
+                <a
+                  key={`${heading.id}-${heading.text}`}
+                  className={`depth-${Math.min(heading.depth, 4)}`}
+                  href={`#${heading.id}`}
+                >
+                  {heading.text}
+                </a>
+              ))}
+            </nav>
+          ) : (
+            <span className="muted">No headings</span>
+          )}
+        </aside>
+
+        <section className="reading-article" aria-label="Reading page">
+          <MarkdownReading markdown={articleMarkdown} />
         </section>
 
-        <aside className="source-panel">
+        <aside className="source-panel evidence-panel" aria-label="Evidence boundary">
+          <h3>Evidence</h3>
+          <dl className="evidence-grid">
+            <div>
+              <dt>Status</dt>
+              <dd>{node.status || "unknown"}</dd>
+            </div>
+            <div>
+              <dt>Updated</dt>
+              <dd>{node.updated || "n/a"}</dd>
+            </div>
+            <div>
+              <dt>Source Count</dt>
+              <dd>{node.sourceCount}</dd>
+            </div>
+            <div>
+              <dt>Obsidian Path</dt>
+              <dd title={node.obsidianPath}>{node.obsidianPath || "n/a"}</dd>
+            </div>
+          </dl>
+
+          {node.obsidianUri ? (
+            <a className="evidence-link" href={node.obsidianUri} title="Open in Obsidian">
+              <ExternalLink size={15} aria-hidden="true" />
+              Open in Obsidian
+            </a>
+          ) : null}
+
+          <h3>Tags</h3>
+          <div className="tag-list">
+            {node.tags.length > 0 ? node.tags.map((tag) => <span key={tag}>{tag}</span>) : <span className="muted">No tags</span>}
+          </div>
+
           <h3>Source Paths</h3>
           <div className="source-list">
             {node.sourcePaths.length > 0 ? (
@@ -395,7 +465,7 @@ function LayerBand({
   const Icon = layerIcons[layer.id as keyof typeof layerIcons] || Layers3;
 
   return (
-    <section className="layer-band" style={{ "--accent": layer.accent } as React.CSSProperties}>
+    <section className="layer-band" style={{ "--accent": layer.accent } as CSSProperties}>
       <div className="layer-label">
         <Icon size={18} aria-hidden="true" />
         <div>
@@ -438,7 +508,7 @@ function LayerColumn({
   navigate: (next: RouteState) => void;
 }) {
   return (
-    <section className="layer-column" style={{ "--accent": layer.accent } as React.CSSProperties}>
+    <section className="layer-column" style={{ "--accent": layer.accent } as CSSProperties}>
       <div className="column-head">
         <span>{layer.shortTitle}</span>
         <small>{nodes.length}</small>
@@ -485,7 +555,7 @@ function NodeCard({
       }}
       role="button"
       tabIndex={0}
-      style={{ "--group": group?.accent || "#76706A" } as React.CSSProperties}
+      style={{ "--group": group?.accent || "#76706A" } as CSSProperties}
     >
       <div className="node-meta">
         <span>{node.type.replace(/_/g, " ")}</span>
@@ -523,7 +593,7 @@ function GroupButton({
     <button
       className="group-button"
       onClick={onClick}
-      style={{ "--accent": group.accent } as React.CSSProperties}
+      style={{ "--accent": group.accent } as CSSProperties}
       type="button"
     >
       <Route size={16} aria-hidden="true" />
@@ -533,64 +603,139 @@ function GroupButton({
   );
 }
 
-function MetadataGrid({ node }: { node: AtlasNode }) {
-  return (
-    <dl className="metadata-grid">
-      <div>
-        <dt>Updated</dt>
-        <dd>{node.updated || "n/a"}</dd>
-      </div>
-      <div>
-        <dt>Source Count</dt>
-        <dd>{node.sourceCount}</dd>
-      </div>
-      <div>
-        <dt>Obsidian Path</dt>
-        <dd title={node.obsidianPath}>{node.obsidianPath || "n/a"}</dd>
-      </div>
-      <div>
-        <dt>Tags</dt>
-        <dd>{node.tags.length > 0 ? node.tags.join(", ") : "n/a"}</dd>
-      </div>
-    </dl>
-  );
-}
+function MarkdownReading({ markdown }: { markdown: string }) {
+  const components = useMemo<Components>(() => {
+    const counts = new Map<string, number>();
 
-function MarkdownPreview({ markdown }: { markdown: string }) {
-  const blocks = markdown
-    .split(/\n{2,}/)
-    .map((block) => block.trim())
-    .filter(Boolean);
+    return {
+      h1: ({ children, node: _node, ...props }) => (
+        <h1 id={uniqueHeadingId(childrenToText(children), counts)} {...props}>
+          {children}
+        </h1>
+      ),
+      h2: ({ children, node: _node, ...props }) => (
+        <h2 id={uniqueHeadingId(childrenToText(children), counts)} {...props}>
+          {children}
+        </h2>
+      ),
+      h3: ({ children, node: _node, ...props }) => (
+        <h3 id={uniqueHeadingId(childrenToText(children), counts)} {...props}>
+          {children}
+        </h3>
+      ),
+      h4: ({ children, node: _node, ...props }) => (
+        <h4 id={uniqueHeadingId(childrenToText(children), counts)} {...props}>
+          {children}
+        </h4>
+      ),
+      a: ({ href, children, node: _node, ...props }) => {
+        const external = Boolean(href && /^https?:\/\//i.test(href));
+        return (
+          <a
+            href={href}
+            rel={external ? "noreferrer" : undefined}
+            target={external ? "_blank" : undefined}
+            {...props}
+          >
+            {children}
+          </a>
+        );
+      },
+    };
+  }, [markdown]);
 
   return (
-    <div className="markdown-preview">
-      {blocks.map((block, index) => {
-        if (block.startsWith("## ")) {
-          return <h3 key={index}>{block.replace(/^##\s+/, "")}</h3>;
-        }
-        if (block.startsWith("### ")) {
-          return <h4 key={index}>{block.replace(/^###\s+/, "")}</h4>;
-        }
-        if (block.split("\n").every((line) => line.startsWith("- "))) {
-          return (
-            <ul key={index}>
-              {block.split("\n").map((line) => (
-                <li key={line}>{line.replace(/^-\s+/, "")}</li>
-              ))}
-            </ul>
-          );
-        }
-        if (block.includes("|---") || block.startsWith("|")) {
-          return <pre key={index}>{block}</pre>;
-        }
-        return <p key={index}>{block}</p>;
-      })}
+    <div className="markdown-reading">
+      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+        {markdown || "_No AI-authored reading content yet._"}
+      </ReactMarkdown>
     </div>
   );
 }
 
 function indexById<T extends { id: string }>(items: T[]) {
   return new Map(items.map((item) => [item.id, item]));
+}
+
+function stripLeadingTitle(markdown: string, title: string) {
+  const lines = markdown.split(/\r?\n/);
+  const firstContentLine = lines.findIndex((line) => line.trim().length > 0);
+  if (firstContentLine === -1) {
+    return markdown;
+  }
+
+  const match = lines[firstContentLine].match(/^#\s+(.+?)\s*#*$/);
+  if (!match || cleanInlineText(match[1]) !== cleanInlineText(title)) {
+    return markdown;
+  }
+
+  const nextLines = lines.slice(firstContentLine + 1);
+  while (nextLines[0]?.trim() === "") {
+    nextLines.shift();
+  }
+  return nextLines.join("\n");
+}
+
+function stripLeadingTitleHeading(headings: AtlasHeading[], title: string) {
+  const [first, ...rest] = headings;
+  if (first?.depth === 1 && cleanInlineText(first.text) === cleanInlineText(title)) {
+    return rest.map((heading) => ({ ...heading, depth: Math.max(1, heading.depth - 1) }));
+  }
+  return headings;
+}
+
+function extractMarkdownHeadings(markdown: string): AtlasHeading[] {
+  const counts = new Map<string, number>();
+  const withoutFences = markdown.replace(/```[\s\S]*?```/g, "");
+  return withoutFences
+    .split(/\r?\n/)
+    .map((line) => {
+      const match = line.match(/^(#{1,4})\s+(.+?)\s*#*$/);
+      if (!match) {
+        return null;
+      }
+      const text = cleanInlineText(match[2]);
+      return {
+        id: uniqueHeadingId(text, counts),
+        depth: match[1].length,
+        text,
+      };
+    })
+    .filter((heading): heading is AtlasHeading => Boolean(heading));
+}
+
+function uniqueHeadingId(text: string, counts: Map<string, number>) {
+  const base = slugifyHeading(text);
+  const count = counts.get(base) || 0;
+  counts.set(base, count + 1);
+  return count === 0 ? base : `${base}-${count + 1}`;
+}
+
+function slugifyHeading(text: string) {
+  const normalized = cleanInlineText(text)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return normalized || "section";
+}
+
+function childrenToText(children: ReactNode): string {
+  if (typeof children === "string" || typeof children === "number") {
+    return String(children);
+  }
+  if (Array.isArray(children)) {
+    return children.map(childrenToText).join("");
+  }
+  return "";
+}
+
+function cleanInlineText(value: string) {
+  return value
+    .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, "$2")
+    .replace(/\[\[([^\]]+)\]\]/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[`*_#]/g, "")
+    .trim();
 }
 
 function chooseDefaultGroup(atlas: AtlasData) {
