@@ -15,49 +15,17 @@ The durable architecture is:
 raw sources -> program scan -> metadata / source_paths -> AI-authored LLM Wiki -> atlas render
 ```
 
-## Workflow
+## 按请求选择操作
 
-1. Inspect the target vault and identify the `_llm_wiki` root, raw source folders, and existing atlas layer/group conventions.
-2. Read the relevant raw notes, references, clippings, logs, or prior wiki pages. Keep a running list of every source path used.
-3. Choose the operation: `ingest`, `query`, `lint`, `schema`, or `output`.
-4. Choose the page type: `source_digest`, `concept`, `synthesis`, `overview`, `workflow`, or `output`.
-5. Write a human-readable Markdown page with explicit sections, not a pasted sequence of source excerpts.
-6. Update `index.md` and append a dated entry to `log.md` when the wiki changes.
-7. Add valid frontmatter with `source_paths`, `atlas_layer`, `atlas_group`, and a short `atlas_summary`.
-8. Run deterministic checks when available: generator, validator, app build, and this skill's wiki audit script.
+先确认目标 Vault 的项目约定及获准使用的来源。一次操作只需要其中一个入口。项目明确要求将可复用的查询结果归档时，在答复后再按写页入口保存。
 
-## Page Types
-
-Use `source_digest` for one source or a small source bundle. Explain what the source says, what evidence level it supports, what claims are usable, and what gaps remain.
-
-Use `concept` for a reusable idea. Define it, set boundaries, identify traps or false friends, connect related ideas, and state the source basis.
-
-Use `synthesis` for comparison and judgment across notes. Write the route, argument, tradeoffs, uncertainty, and next reading or action.
-
-Use `overview` for a human-readable entry page into a theme or project area. It should orient a reader before they navigate the atlas.
-
-Use `workflow` for repeatable operating routines such as ingest, query, lint, or publishing.
-
-Use `output` for audience-facing pages derived from the wiki, such as briefs, reports, slide outlines, or public demo pages.
-
-## Operating Rules
-
-- AI writes the reading content; code renders it.
-- Do not create Reading pages by concatenating Markdown files.
-- Do not hide weak evidence. Mark draft claims, traps, unresolved conflicts, and unsupported assumptions.
-- Keep `source_paths` narrow enough that a reader can audit the basis of the page.
-- Prefer stable page titles and explicit atlas placement over clever graph extraction.
-- Preserve useful details from sources, but compress repetition and separate fact, interpretation, and next action.
-- Treat `index.md` as the content catalog and `log.md` as the chronological maintenance record.
-- Treat schema files such as `AGENTS.md`, `CLAUDE.md`, or this repo-local skill as the maintainer protocol that keeps future AI sessions disciplined.
-
-## References
-
-- `references/content-architecture.md`: division of labor between raw sources, AI wiki writing, and atlas rendering.
-- `references/llm-wiki-methodology.md`: persistent wiki method, operations, index/log, schema, and optional tooling.
-- `references/frontmatter-schema.md`: required and recommended frontmatter fields.
-- `references/reading-page-patterns.md`: templates for readable source digests, concepts, synthesis pages, and overviews.
-- `references/evidence-boundary.md`: rules for source paths, uncertainty labels, logs, and auditability.
+| 请求 | 读取与操作 | 交付 |
+|---|---|---|
+| 查询已知内容、解释一个概念 | 从 wiki 索引找到对应来源摘要、概念页或综合页，只跟进问题所需的来源 | 带依据的回答 |
+| 只检查索引、链接、页头或来源缺项 | 按现有项目规则运行只读审计；核对问题条目时读取[页头字段](references/frontmatter-schema.md) | 位置、问题与影响 |
+| 明确要入库、更新综合页或归档答复 | 阅读选定来源及[写页与登记](references/write-pages.md) | 有出处的页面，并按项目约定登记到索引和日志 |
+| 调整知识库结构或层级字段 | 阅读[内容结构](references/content-architecture.md)及[页头字段](references/frontmatter-schema.md) | 受影响的 schema 或层级映射 |
+| 要更新 Atlas 站点或导出 | 复用已接受的 wiki 页面，调用项目的生成与验证入口 | 站点或指定格式的产物 |
 
 ## Tools
 

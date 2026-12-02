@@ -1,4 +1,4 @@
 interface:
   display_name: "Vault Atlas Content"
   short_description: "Maintain AI-authored LLM Wiki pages and workflows for a layered Obsidian atlas."
-  default_prompt: "Use $vault-atlas-content to ingest, query, lint, and maintain a persistent LLM Wiki with source_paths, index.md, log.md, atlas frontmatter, and reading pages."
+  default_prompt: "使用 $vault-atlas-content 处理我指定的 Vault 查询、写页、只读检查或导出。按所需产物选择对应入口。"
